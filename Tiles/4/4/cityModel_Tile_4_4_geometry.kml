@@ -1,0 +1,1100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Written by 3D City Database Importer/Exporter, version "5.5.0" -->
+<!-- Chair of Geoinformatics, Technical University of Munich -->
+<kml xmlns:xal="urn:oasis:names:tc:ciq:xsdschema:xAL:2.0" xmlns="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>cityModel_Tile_4_4_geometry</name>
+    <open>false</open>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727824_RoofSurface">
+      <name>DEBY_LOD2_4727824_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081895,48.1357245,546.7 11.5082035,48.1358635,546.7 11.5079989,48.1358732,546.7 11.5079849,48.1357342,546.7 11.5081895,48.1357245,546.7</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5079824,48.13571,543.32 11.5082272,48.1356987,543.32 11.5082297,48.1357225,543.32 11.5082464,48.1358867,543.32 11.5082061,48.1358886,543.32 11.5080015,48.1358984,543.32 11.5079646,48.1359001,543.32 11.5079455,48.1357117,543.32 11.5079824,48.13571,543.32</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+          <innerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5079989,48.1358732,543.32 11.5082035,48.1358635,543.32 11.5081895,48.1357245,543.32 11.5079849,48.1357342,543.32 11.5079989,48.1358732,543.32</coordinates>
+            </LinearRing>
+          </innerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727824_GroundSurface">
+      <name>DEBY_LOD2_4727824_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5082297,48.1357225,528.92 11.5082272,48.1356987,528.92 11.5079824,48.13571,528.92 11.5079455,48.1357117,528.92 11.5079646,48.1359001,528.92 11.5080015,48.1358984,528.92 11.5082061,48.1358886,528.92 11.5082464,48.1358867,528.92 11.5082297,48.1357225,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727824_WallSurface">
+      <name>DEBY_LOD2_4727824_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5082272,48.1356987,528.92 11.5082297,48.1357225,528.92 11.5082464,48.1358867,528.92 11.5082464,48.1358867,543.32 11.5082297,48.1357225,543.32 11.5082272,48.1356987,543.32 11.5082272,48.1356987,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5082035,48.1358635,543.32 11.5082035,48.1358635,546.7 11.5081895,48.1357245,546.7 11.5081895,48.1357245,543.32 11.5082035,48.1358635,543.32</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5079989,48.1358732,543.32 11.5079989,48.1358732,546.7 11.5082035,48.1358635,546.7 11.5082035,48.1358635,543.32 11.5079989,48.1358732,543.32</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081895,48.1357245,543.32 11.5081895,48.1357245,546.7 11.5079849,48.1357342,546.7 11.5079849,48.1357342,543.32 11.5081895,48.1357245,543.32</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5079455,48.1357117,528.92 11.5079455,48.1357117,543.32 11.5079646,48.1359001,543.32 11.5079646,48.1359001,528.92 11.5079455,48.1357117,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5080015,48.1358984,543.32 11.5082061,48.1358886,543.32 11.5082464,48.1358867,543.32 11.5082464,48.1358867,528.92 11.5082061,48.1358886,528.92 11.5080015,48.1358984,528.92 11.5079646,48.1359001,528.92 11.5079646,48.1359001,543.32 11.5080015,48.1358984,543.32</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5079849,48.1357342,543.32 11.5079849,48.1357342,546.7 11.5079989,48.1358732,546.7 11.5079989,48.1358732,543.32 11.5079849,48.1357342,543.32</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5079824,48.13571,528.92 11.5082272,48.1356987,528.92 11.5082272,48.1356987,543.32 11.5079824,48.13571,543.32 11.5079455,48.1357117,543.32 11.5079455,48.1357117,528.92 11.5079824,48.13571,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727832_RoofSurface">
+      <name>DEBY_LOD2_4727832_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5063851,48.1361515,534.853 11.5066253,48.1361298,534.859 11.5065969,48.1361575,537.582 11.5066009,48.1361775,539.789 11.5064331,48.1361927,539.79 11.5064291,48.1361726,537.58 11.5063851,48.1361515,534.853</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064032,48.1362408,534.863 11.5064371,48.1362127,537.58 11.5064331,48.1361927,539.79 11.5066009,48.1361775,539.789 11.5066049,48.1361975,537.583 11.5066433,48.1362193,534.855 11.5064032,48.1362408,534.863</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064371,48.1362127,537.58 11.5064032,48.1362408,534.863 11.5063996,48.1362228,534.865 11.5063959,48.1362046,534.861 11.5063851,48.1361515,534.853 11.5064291,48.1361726,537.58 11.5064371,48.1362127,537.58</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066049,48.1361975,537.583 11.5065969,48.1361575,537.582 11.5066253,48.1361298,534.859 11.5066383,48.1361945,534.864 11.5066049,48.1361975,537.583</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066383,48.1361945,534.864 11.5066433,48.1362193,534.855 11.5066049,48.1361975,537.583 11.5066383,48.1361945,534.864</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727832_GroundSurface">
+      <name>DEBY_LOD2_4727832_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066253,48.1361298,528.6 11.5065741,48.1361344,528.6 11.5063851,48.1361515,528.6 11.5063959,48.1362046,528.6 11.5063996,48.1362228,528.6 11.5064032,48.1362408,528.6 11.5066433,48.1362193,528.6 11.5066253,48.1361298,528.6</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727832_WallSurface">
+      <name>DEBY_LOD2_4727832_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064032,48.1362408,534.863 11.5066433,48.1362193,534.855 11.5066433,48.1362193,528.6 11.5064032,48.1362408,528.6 11.5064032,48.1362408,534.863</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066049,48.1361975,537.583 11.5066009,48.1361775,539.789 11.5065969,48.1361575,537.582 11.5066049,48.1361975,537.583</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5063851,48.1361515,534.853 11.5063851,48.1361515,528.6 11.5065741,48.1361344,528.6 11.5066253,48.1361298,528.6 11.5066253,48.1361298,534.859 11.5063851,48.1361515,534.853</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066253,48.1361298,534.859 11.5066253,48.1361298,528.6 11.5066433,48.1362193,528.6 11.5066433,48.1362193,534.855 11.5066383,48.1361945,534.864 11.5066253,48.1361298,534.859</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5063996,48.1362228,528.6 11.5063996,48.1362228,534.865 11.5064032,48.1362408,534.863 11.5064032,48.1362408,528.6 11.5063996,48.1362228,528.6</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5063851,48.1361515,534.853 11.5063959,48.1362046,534.861 11.5063959,48.1362046,528.6 11.5063851,48.1361515,528.6 11.5063851,48.1361515,534.853</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5063959,48.1362046,534.861 11.5063996,48.1362228,534.865 11.5063996,48.1362228,528.6 11.5063959,48.1362046,528.6 11.5063959,48.1362046,534.861</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064371,48.1362127,537.58 11.5064291,48.1361726,537.58 11.5064331,48.1361927,539.79 11.5064371,48.1362127,537.58</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107806214_RoofSurface">
+      <name>DEBY_LOD2_107806214_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5073191,48.1361454,531.557 11.5073138,48.1361059,531.557 11.5074091,48.1361002,531.557 11.5074144,48.1361397,531.557 11.5073191,48.1361454,531.557</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107806214_GroundSurface">
+      <name>DEBY_LOD2_107806214_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5074091,48.1361002,529.057 11.5073138,48.1361059,529.057 11.5073191,48.1361454,529.057 11.5074144,48.1361397,529.057 11.5074091,48.1361002,529.057</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107806214_WallSurface">
+      <name>DEBY_LOD2_107806214_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5073138,48.1361059,529.057 11.5073138,48.1361059,531.557 11.5073191,48.1361454,531.557 11.5073191,48.1361454,529.057 11.5073138,48.1361059,529.057</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5073191,48.1361454,529.057 11.5073191,48.1361454,531.557 11.5074144,48.1361397,531.557 11.5074144,48.1361397,529.057 11.5073191,48.1361454,529.057</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5074144,48.1361397,529.057 11.5074144,48.1361397,531.557 11.5074091,48.1361002,531.557 11.5074091,48.1361002,529.057 11.5074144,48.1361397,529.057</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5074091,48.1361002,529.057 11.5074091,48.1361002,531.557 11.5073138,48.1361059,531.557 11.5073138,48.1361059,529.057 11.5074091,48.1361002,529.057</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107807567_RoofSurface">
+      <name>DEBY_LOD2_107807567_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078638,48.1354284,533.118 11.5081552,48.1354148,533.118 11.5081618,48.1354754,533.118 11.5078704,48.1354895,533.118 11.5078638,48.1354284,533.118</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107807567_GroundSurface">
+      <name>DEBY_LOD2_107807567_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081618,48.1354754,529.618 11.5081552,48.1354148,529.618 11.5078638,48.1354284,529.618 11.5078704,48.1354895,529.618 11.5081618,48.1354754,529.618</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107807567_WallSurface">
+      <name>DEBY_LOD2_107807567_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078638,48.1354284,529.618 11.5078638,48.1354284,533.118 11.5078704,48.1354895,533.118 11.5078704,48.1354895,529.618 11.5078638,48.1354284,529.618</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081552,48.1354148,529.618 11.5081552,48.1354148,533.118 11.5078638,48.1354284,533.118 11.5078638,48.1354284,529.618 11.5081552,48.1354148,529.618</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081618,48.1354754,529.618 11.5081618,48.1354754,533.118 11.5081552,48.1354148,533.118 11.5081552,48.1354148,529.618 11.5081618,48.1354754,529.618</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078704,48.1354895,529.618 11.5078704,48.1354895,533.118 11.5081618,48.1354754,533.118 11.5081618,48.1354754,529.618 11.5078704,48.1354895,529.618</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4728469_RoofSurface">
+      <name>DEBY_LOD2_4728469_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070856,48.1354858,531.538 11.5070941,48.1355649,531.538 11.5070352,48.1355677,531.538 11.5070267,48.1354886,531.538 11.5070856,48.1354858,531.538</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4728469_GroundSurface">
+      <name>DEBY_LOD2_4728469_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070267,48.1354886,529.2 11.5070352,48.1355677,529.2 11.5070941,48.1355649,529.2 11.5070856,48.1354858,529.2 11.5070267,48.1354886,529.2</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4728469_WallSurface">
+      <name>DEBY_LOD2_4728469_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070941,48.1355649,529.2 11.5070941,48.1355649,531.538 11.5070856,48.1354858,531.538 11.5070856,48.1354858,529.2 11.5070941,48.1355649,529.2</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070856,48.1354858,529.2 11.5070856,48.1354858,531.538 11.5070267,48.1354886,531.538 11.5070267,48.1354886,529.2 11.5070856,48.1354858,529.2</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070352,48.1355677,529.2 11.5070352,48.1355677,531.538 11.5070941,48.1355649,531.538 11.5070941,48.1355649,529.2 11.5070352,48.1355677,529.2</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070267,48.1354886,529.2 11.5070267,48.1354886,531.538 11.5070352,48.1355677,531.538 11.5070352,48.1355677,529.2 11.5070267,48.1354886,529.2</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727821_RoofSurface">
+      <name>DEBY_LOD2_4727821_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5071021,48.1359907,541.403 11.5071185,48.1361462,541.403 11.506931,48.136155,541.403 11.5069149,48.1359993,541.403 11.5071021,48.1359907,541.403</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727821_GroundSurface">
+      <name>DEBY_LOD2_4727821_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5069149,48.1359993,528.9 11.506931,48.136155,528.9 11.5071185,48.1361462,528.9 11.5071021,48.1359907,528.9 11.5069149,48.1359993,528.9</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727821_WallSurface">
+      <name>DEBY_LOD2_4727821_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5071021,48.1359907,528.9 11.5071021,48.1359907,541.403 11.5069149,48.1359993,541.403 11.5069149,48.1359993,528.9 11.5071021,48.1359907,528.9</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5069149,48.1359993,528.9 11.5069149,48.1359993,541.403 11.506931,48.136155,541.403 11.506931,48.136155,528.9 11.5069149,48.1359993,528.9</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5071185,48.1361462,528.9 11.5071185,48.1361462,541.403 11.5071021,48.1359907,541.403 11.5071021,48.1359907,528.9 11.5071185,48.1361462,528.9</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.506931,48.136155,528.9 11.506931,48.136155,541.403 11.5071185,48.1361462,541.403 11.5071185,48.1361462,528.9 11.506931,48.136155,528.9</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107806215_RoofSurface">
+      <name>DEBY_LOD2_107806215_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5080326,48.1360899,531.617 11.508028,48.1360505,531.617 11.5081462,48.1360443,531.617 11.5081509,48.1360839,531.617 11.5080326,48.1360899,531.617</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107806215_GroundSurface">
+      <name>DEBY_LOD2_107806215_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081462,48.1360443,529.117 11.508028,48.1360505,529.117 11.5080326,48.1360899,529.117 11.5081509,48.1360839,529.117 11.5081462,48.1360443,529.117</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_107806215_WallSurface">
+      <name>DEBY_LOD2_107806215_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081462,48.1360443,529.117 11.5081462,48.1360443,531.617 11.508028,48.1360505,531.617 11.508028,48.1360505,529.117 11.5081462,48.1360443,529.117</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5081509,48.1360839,529.117 11.5081509,48.1360839,531.617 11.5081462,48.1360443,531.617 11.5081462,48.1360443,529.117 11.5081509,48.1360839,529.117</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5080326,48.1360899,529.117 11.5080326,48.1360899,531.617 11.5081509,48.1360839,531.617 11.5081509,48.1360839,529.117 11.5080326,48.1360899,529.117</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.508028,48.1360505,529.117 11.508028,48.1360505,531.617 11.5080326,48.1360899,531.617 11.5080326,48.1360899,529.117 11.508028,48.1360505,529.117</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727799_RoofSurface">
+      <name>DEBY_LOD2_4727799_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066163,48.1363668,535.904 11.5066312,48.136452,536.223 11.506579,48.1364139,541.56 11.5066146,48.136367,536.112 11.5066163,48.1363668,535.904</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5065145,48.136464,532.11 11.5065171,48.1364771,532.11 11.5064937,48.1364792,532.11 11.5064612,48.1364821,532.11 11.5064612,48.1364815,532.11 11.5064586,48.136469,532.11 11.5065145,48.136464,532.11</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064939,48.1364216,541.56 11.506579,48.1364139,541.56 11.5066312,48.136452,536.223 11.5066314,48.1364527,536.135 11.5065143,48.1364633,536.128 11.5065145,48.136464,536.04 11.5064586,48.136469,536.04 11.5064585,48.1364683,536.134 11.5064939,48.1364216,541.56</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064967,48.1363774,536.09 11.5066146,48.136367,536.112 11.506579,48.1364139,541.56 11.5064939,48.1364216,541.56 11.5064407,48.1363828,536.122 11.5064406,48.1363824,536.077 11.5064967,48.1363774,536.09</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064939,48.1364216,541.56 11.5064585,48.1364683,536.134 11.5064407,48.1363828,536.122 11.5064939,48.1364216,541.56</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727799_GroundSurface">
+      <name>DEBY_LOD2_4727799_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066163,48.1363668,528.85 11.5064967,48.1363774,528.85 11.5064406,48.1363824,528.85 11.5064612,48.1364815,528.85 11.5064612,48.1364821,528.85 11.5064937,48.1364792,528.85 11.5065171,48.1364771,528.85 11.5065143,48.1364633,528.85 11.5066314,48.1364527,528.85 11.5066163,48.1363668,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727799_WallSurface">
+      <name>DEBY_LOD2_4727799_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064612,48.1364821,528.85 11.5064612,48.1364821,532.11 11.5064937,48.1364792,532.11 11.5064937,48.1364792,528.85 11.5064612,48.1364821,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064967,48.1363774,528.85 11.5064967,48.1363774,536.09 11.5064406,48.1363824,536.077 11.5064406,48.1363824,528.85 11.5064967,48.1363774,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064586,48.136469,532.11 11.5064586,48.136469,536.04 11.5065145,48.136464,536.04 11.5065145,48.136464,532.11 11.5064586,48.136469,532.11</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5065143,48.1364633,528.85 11.5065143,48.1364633,536.128 11.5066314,48.1364527,536.135 11.5066314,48.1364527,528.85 11.5065143,48.1364633,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066163,48.1363668,535.904 11.5066163,48.1363668,528.85 11.5066314,48.1364527,528.85 11.5066314,48.1364527,536.135 11.5066312,48.136452,536.223 11.5066163,48.1363668,535.904</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5065143,48.1364633,528.85 11.5065171,48.1364771,528.85 11.5065171,48.1364771,532.11 11.5065145,48.136464,532.11 11.5065145,48.136464,536.04 11.5065143,48.1364633,536.128 11.5065143,48.1364633,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064937,48.1364792,528.85 11.5064937,48.1364792,532.11 11.5065171,48.1364771,532.11 11.5065171,48.1364771,528.85 11.5064937,48.1364792,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064612,48.1364815,528.85 11.5064612,48.1364815,532.11 11.5064612,48.1364821,532.11 11.5064612,48.1364821,528.85 11.5064612,48.1364815,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5066146,48.136367,536.112 11.5064967,48.1363774,536.09 11.5064967,48.1363774,528.85 11.5066163,48.1363668,528.85 11.5066163,48.1363668,535.904 11.5066146,48.136367,536.112</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5064612,48.1364815,528.85 11.5064406,48.1363824,528.85 11.5064406,48.1363824,536.077 11.5064407,48.1363828,536.122 11.5064585,48.1364683,536.134 11.5064586,48.136469,536.04 11.5064586,48.136469,532.11 11.5064612,48.1364815,532.11 11.5064612,48.1364815,528.85</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727820_RoofSurface">
+      <name>DEBY_LOD2_4727820_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070759,48.1357424,541.454 11.5071021,48.1359907,541.454 11.5069149,48.1359993,541.454 11.5068883,48.1360006,541.454 11.5068622,48.135752,541.454 11.5070759,48.1357424,541.454</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727820_GroundSurface">
+      <name>DEBY_LOD2_4727820_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5068622,48.135752,528.92 11.5068883,48.1360006,528.92 11.5069149,48.1359993,528.92 11.5071021,48.1359907,528.92 11.5070759,48.1357424,528.92 11.5068622,48.135752,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727820_WallSurface">
+      <name>DEBY_LOD2_4727820_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5068883,48.1360006,528.92 11.5068883,48.1360006,541.454 11.5069149,48.1359993,541.454 11.5069149,48.1359993,528.92 11.5068883,48.1360006,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5068622,48.135752,528.92 11.5068622,48.135752,541.454 11.5068883,48.1360006,541.454 11.5068883,48.1360006,528.92 11.5068622,48.135752,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5070759,48.1357424,528.92 11.5070759,48.1357424,541.454 11.5068622,48.135752,541.454 11.5068622,48.135752,528.92 11.5070759,48.1357424,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5069149,48.1359993,528.92 11.5069149,48.1359993,541.454 11.5071021,48.1359907,541.454 11.5071021,48.1359907,528.92 11.5069149,48.1359993,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5071021,48.1359907,528.92 11.5071021,48.1359907,541.454 11.5070759,48.1357424,541.454 11.5070759,48.1357424,528.92 11.5071021,48.1359907,528.92</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727822_RoofSurface">
+      <name>DEBY_LOD2_4727822_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5074506,48.1355181,550.615 11.5074726,48.1357334,550.615 11.5072586,48.1357434,550.615 11.5072359,48.1355282,550.615 11.5074506,48.1355181,550.615</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727822_GroundSurface">
+      <name>DEBY_LOD2_4727822_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5072359,48.1355282,529.81 11.5072586,48.1357434,529.81 11.5074726,48.1357334,529.81 11.5074506,48.1355181,529.81 11.5072359,48.1355282,529.81</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727822_WallSurface">
+      <name>DEBY_LOD2_4727822_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5072359,48.1355282,529.81 11.5072359,48.1355282,550.615 11.5072586,48.1357434,550.615 11.5072586,48.1357434,529.81 11.5072359,48.1355282,529.81</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5072586,48.1357434,529.81 11.5072586,48.1357434,550.615 11.5074726,48.1357334,550.615 11.5074726,48.1357334,529.81 11.5072586,48.1357434,529.81</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5074726,48.1357334,529.81 11.5074726,48.1357334,550.615 11.5074506,48.1355181,550.615 11.5074506,48.1355181,529.81 11.5074726,48.1357334,529.81</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5074506,48.1355181,529.81 11.5074506,48.1355181,550.615 11.5072359,48.1355282,550.615 11.5072359,48.1355282,529.81 11.5074506,48.1355181,529.81</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727823_RoofSurface">
+      <name>DEBY_LOD2_4727823_RoofSurface</name>
+      <styleUrl>#RoofSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078313,48.1359059,548.72 11.5078335,48.1359269,548.72 11.507851,48.1360942,548.72 11.5077476,48.1360992,548.72 11.5075694,48.1361078,548.72 11.507552,48.1359406,548.72 11.5075497,48.1359191,548.72 11.5078313,48.1359059,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+          <innerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.507602,48.1360809,548.72 11.507717,48.1360753,548.72 11.507745,48.136074,548.72 11.5077468,48.1360912,548.72 11.5077962,48.1360888,548.72 11.5077944,48.1360716,548.72 11.5078154,48.1360706,548.72 11.5078045,48.1359661,548.72 11.5078006,48.1359285,548.72 11.5076917,48.1359338,548.72 11.5075872,48.1359389,548.72 11.507602,48.1360809,548.72</coordinates>
+            </LinearRing>
+          </innerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078006,48.1359285,554.35 11.5078045,48.1359661,554.35 11.5077545,48.1359686,554.35 11.5077583,48.1360054,554.35 11.5077099,48.1360077,554.35 11.5077061,48.1359709,554.35 11.5076956,48.1359714,554.35 11.5076917,48.1359338,554.35 11.5078006,48.1359285,554.35</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077944,48.1360716,551.54 11.5077962,48.1360888,550.91 11.5077468,48.1360912,550.91 11.507745,48.136074,551.54 11.5077944,48.1360716,551.54</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5076917,48.1359338,551.99 11.5076956,48.1359714,551.99 11.5077061,48.1359709,551.99 11.5077099,48.1360077,551.99 11.5077583,48.1360054,551.99 11.5077545,48.1359686,551.99 11.5078045,48.1359661,551.99 11.5078154,48.1360706,551.99 11.5077944,48.1360716,551.99 11.507745,48.136074,551.99 11.507717,48.1360753,551.99 11.507602,48.1360809,551.99 11.5075872,48.1359389,551.99 11.5076917,48.1359338,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727823_GroundSurface">
+      <name>DEBY_LOD2_4727823_GroundSurface</name>
+      <styleUrl>#GroundSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078335,48.1359269,528.84 11.5078313,48.1359059,528.84 11.5075497,48.1359191,528.84 11.507552,48.1359406,528.84 11.5075694,48.1361078,528.84 11.5077476,48.1360992,528.84 11.507851,48.1360942,528.84 11.5078335,48.1359269,528.84</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark id="KMLGeom_DEBY_LOD2_4727823_WallSurface">
+      <name>DEBY_LOD2_4727823_WallSurface</name>
+      <styleUrl>#WallSurfaceNormal</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.507745,48.136074,548.72 11.507745,48.136074,551.54 11.5077468,48.1360912,550.91 11.5077468,48.1360912,548.72 11.507745,48.136074,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078006,48.1359285,548.72 11.5078045,48.1359661,548.72 11.5078154,48.1360706,548.72 11.5078154,48.1360706,551.99 11.5078045,48.1359661,551.99 11.5078045,48.1359661,554.35 11.5078006,48.1359285,554.35 11.5078006,48.1359285,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5075497,48.1359191,548.72 11.507552,48.1359406,548.72 11.5075694,48.1361078,548.72 11.5075694,48.1361078,528.84 11.507552,48.1359406,528.84 11.5075497,48.1359191,528.84 11.5075497,48.1359191,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5076917,48.1359338,548.72 11.5078006,48.1359285,548.72 11.5078006,48.1359285,554.35 11.5076917,48.1359338,554.35 11.5076917,48.1359338,551.99 11.5075872,48.1359389,551.99 11.5075872,48.1359389,548.72 11.5076917,48.1359338,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077476,48.1360992,548.72 11.507851,48.1360942,548.72 11.507851,48.1360942,528.84 11.5077476,48.1360992,528.84 11.5075694,48.1361078,528.84 11.5075694,48.1361078,548.72 11.5077476,48.1360992,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077962,48.1360888,548.72 11.5077962,48.1360888,550.91 11.5077944,48.1360716,551.54 11.5077944,48.1360716,548.72 11.5077962,48.1360888,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078313,48.1359059,528.84 11.5078313,48.1359059,548.72 11.5075497,48.1359191,548.72 11.5075497,48.1359191,528.84 11.5078313,48.1359059,528.84</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077099,48.1360077,551.99 11.5077099,48.1360077,554.35 11.5077583,48.1360054,554.35 11.5077583,48.1360054,551.99 11.5077099,48.1360077,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077468,48.1360912,548.72 11.5077468,48.1360912,550.91 11.5077962,48.1360888,550.91 11.5077962,48.1360888,548.72 11.5077468,48.1360912,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5076917,48.1359338,551.99 11.5076917,48.1359338,554.35 11.5076956,48.1359714,554.35 11.5076956,48.1359714,551.99 11.5076917,48.1359338,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077061,48.1359709,551.99 11.5077061,48.1359709,554.35 11.5077099,48.1360077,554.35 11.5077099,48.1360077,551.99 11.5077061,48.1359709,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5076956,48.1359714,551.99 11.5076956,48.1359714,554.35 11.5077061,48.1359709,554.35 11.5077061,48.1359709,551.99 11.5076956,48.1359714,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077545,48.1359686,551.99 11.5077545,48.1359686,554.35 11.5078045,48.1359661,554.35 11.5078045,48.1359661,551.99 11.5077545,48.1359686,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5077583,48.1360054,551.99 11.5077583,48.1360054,554.35 11.5077545,48.1359686,554.35 11.5077545,48.1359686,551.99 11.5077583,48.1360054,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.507717,48.1360753,551.99 11.507745,48.136074,551.99 11.5077944,48.1360716,551.99 11.5078154,48.1360706,551.99 11.5078154,48.1360706,548.72 11.5077944,48.1360716,548.72 11.5077944,48.1360716,551.54 11.507745,48.136074,551.54 11.507745,48.136074,548.72 11.507717,48.1360753,548.72 11.507602,48.1360809,548.72 11.507602,48.1360809,551.99 11.507717,48.1360753,551.99</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5075872,48.1359389,548.72 11.5075872,48.1359389,551.99 11.507602,48.1360809,551.99 11.507602,48.1360809,548.72 11.5075872,48.1359389,548.72</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <altitudeMode>absolute</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>11.5078313,48.1359059,528.84 11.5078335,48.1359269,528.84 11.507851,48.1360942,528.84 11.507851,48.1360942,548.72 11.5078335,48.1359269,548.72 11.5078313,48.1359059,548.72 11.5078313,48.1359059,528.84</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Style id="WallSurfaceNormal">
+      <LineStyle>
+        <color>C8666666</color>
+      </LineStyle>
+      <PolyStyle>
+        <color>FF999999</color>
+      </PolyStyle>
+      <BalloonStyle>
+        <text>$[description]</text>
+      </BalloonStyle>
+    </Style>
+    <Style id="GroundSurfaceNormal">
+      <LineStyle>
+        <color>C8666666</color>
+      </LineStyle>
+      <PolyStyle>
+        <color>FF999999</color>
+      </PolyStyle>
+      <BalloonStyle>
+        <text>$[description]</text>
+      </BalloonStyle>
+    </Style>
+    <Style id="RoofSurfaceNormal">
+      <LineStyle>
+        <color>C8000099</color>
+      </LineStyle>
+      <PolyStyle>
+        <color>FF3333FF</color>
+      </PolyStyle>
+      <BalloonStyle>
+        <text>$[description]</text>
+      </BalloonStyle>
+    </Style>
+    <name>cityModel_Tile_4_4_geometry</name>
+    <open>false</open>
+  </Document>
+</kml>
