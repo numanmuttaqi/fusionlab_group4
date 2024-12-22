@@ -1,0 +1,252 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Open Asset Import Library (assimp v5.2.cf7d3637)"
+  },
+  "extensionsUsed": ["KHR_materials_volume", "FB_ngon_encoding"],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 882,
+      "type": "VEC3",
+      "max": [145.8545379638672, 148.1999969482422, 46.372581481933597],
+      "min": [-129.4864044189453, -3.9000000953674318, -298.5911865234375]
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 882,
+      "type": "VEC3",
+      "max": [0.0, -1.0, -0.0],
+      "min": [0.0, -1.0, -0.0]
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 0,
+      "componentType": 5125,
+      "count": 882,
+      "type": "SCALAR",
+      "max": [881],
+      "min": [0]
+    },
+    {
+      "bufferView": 3,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 480,
+      "type": "VEC3",
+      "max": [187.77713012695313, -3.9000000953674318, 86.77250671386719],
+      "min": [-136.79287719726563, -4.900000095367432, -324.6075134277344]
+    },
+    {
+      "bufferView": 4,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 480,
+      "type": "VEC3",
+      "max": [0.9653809070587158, 1.0, 0.9988868832588196],
+      "min": [-0.9999995231628418, -1.0, -0.9998867511749268]
+    },
+    {
+      "bufferView": 5,
+      "byteOffset": 0,
+      "componentType": 5125,
+      "count": 480,
+      "type": "SCALAR",
+      "max": [479],
+      "min": [0]
+    },
+    {
+      "bufferView": 6,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 1014399,
+      "type": "VEC3",
+      "max": [178.7324676513672, 151.10000610351563, 70.03031158447266],
+      "min": [-134.55914306640626, -3.9000000953674318, -311.67327880859377]
+    },
+    {
+      "bufferView": 7,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 1014399,
+      "type": "VEC3",
+      "max": [0.9981787800788879, 1.0, 0.9998864531517029],
+      "min": [-0.9998865127563477, -1.0, -0.9998865127563477]
+    },
+    {
+      "bufferView": 8,
+      "byteOffset": 0,
+      "componentType": 5125,
+      "count": 1014399,
+      "type": "SCALAR",
+      "max": [1014398],
+      "min": [0]
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 28441308,
+      "uri": "paketposthalle.bin"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 10584,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10584,
+      "byteLength": 10584,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21168,
+      "byteLength": 3528,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24696,
+      "byteLength": 5760,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 30456,
+      "byteLength": 5760,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36216,
+      "byteLength": 1920,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 38136,
+      "byteLength": 12172788,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12210924,
+      "byteLength": 12172788,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24383712,
+      "byteLength": 4057596,
+      "target": 34963
+    }
+  ],
+  "materials": [
+    {
+      "name": "material",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.13013647496700288, 0.08228270709514618, 0.6038273572921753, 1.0
+        ],
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "material",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.11953842639923096, 0.07036009430885315, 0.04817182570695877, 1.0
+        ],
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "material",
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "material"
+    }
+  ],
+  "meshes": [
+    {
+      "name": "meshes[0]",
+      "primitives": [
+        {
+          "mode": 4,
+          "material": 0,
+          "indices": 2,
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "meshes[1]",
+      "primitives": [
+        {
+          "mode": 4,
+          "material": 1,
+          "indices": 5,
+          "attributes": {
+            "POSITION": 3,
+            "NORMAL": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "meshes[2]",
+      "primitives": [
+        {
+          "mode": 4,
+          "material": 2,
+          "indices": 8,
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7
+          }
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "nodes[3]",
+      "children": [1, 2, 3]
+    },
+    {
+      "name": "nodes[0]",
+      "mesh": 0
+    },
+    {
+      "name": "nodes[1]",
+      "mesh": 1
+    },
+    {
+      "name": "nodes[2]",
+      "mesh": 2
+    }
+  ],
+  "scenes": [
+    {
+      "nodes": [0]
+    }
+  ],
+  "scene": 0
+}
