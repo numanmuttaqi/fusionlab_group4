@@ -10,11 +10,24 @@ import { useGLTF } from "@react-three/drei";
 
 export default function Model(props) {
   const { nodes, materials } = useGLTF("/paketposthalle.gltf");
+  const customColor = "darkgrey";
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.nodes0.geometry} material={materials.material} />
-      <mesh geometry={nodes.nodes1.geometry} material={materials.material} />
-      <mesh geometry={nodes.nodes2.geometry} material={materials.material} />
+      <mesh
+        geometry={nodes.nodes0.geometry}
+        material={materials.material}
+        material-color={customColor}
+      />
+      <mesh
+        geometry={nodes.nodes1.geometry}
+        material={materials.material}
+        material-color={customColor}
+      />
+      <mesh
+        geometry={nodes.nodes2.geometry}
+        material={materials.material}
+        material-color={customColor}
+      />
     </group>
   );
 }
