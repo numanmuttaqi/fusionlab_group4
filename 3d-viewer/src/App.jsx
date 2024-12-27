@@ -5,11 +5,13 @@ import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import {
   Environment,
+  GizmoHelper,
+  GizmoViewcube,
   OrbitControls,
-  TransformControls,
 } from "@react-three/drei";
 import IFCViewer from "../public/IFCViewer";
 import CityGMLViewer from "../public/CityGMLViewer";
+import { useControls } from "leva";
 
 function App() {
   const mapUrl =
@@ -17,9 +19,12 @@ function App() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
   const [isRotatingEnabled, setIsRotatingEnabled] = useState(false);
   const [isAutoRotateEnabled, setIsAutoRotateEnabled] = useState(false);
+  const { directionalLightIntensity } = useControls({
+    directionalLightIntensity: true,
+  });
 
   return (
-    <div>
+    <div className="app-container">
       {/* Control Panel */}
       <div class="nav-tools">
         <button
@@ -41,9 +46,13 @@ function App() {
           AutoRotate
         </button>
       </div>
-      <Canvas>
-        <directionalLight intensity={1} />
+      <Canvas camera={{ position: [1, 2, 4] }}>
+        <GizmoHelper alignment="bottom-right" margin={[100, 100]}>
+          <GizmoViewcube />
+        </GizmoHelper>
+        <directionalLight intensity={directionalLightIntensity} />
         <ambientLight intensity={1} />
+        <axesHelper args={[10]} />
         <OrbitControls
           zoomToCursor="true"
           target={[0, 0, 1]}
