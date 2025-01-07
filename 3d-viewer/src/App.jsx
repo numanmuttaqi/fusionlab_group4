@@ -114,7 +114,9 @@ function App() {
           autoRotate={isAutoRotateEnabled}
         />
         <mesh scale={0.02} position={[-1, -2, 0]}>
-          <Suspense fallback={null}></Suspense>
+          <Suspense fallback={null}>
+            <IFCViewer />
+          </Suspense>
           <meshStandardMaterial color="orange" />
         </mesh>
 
