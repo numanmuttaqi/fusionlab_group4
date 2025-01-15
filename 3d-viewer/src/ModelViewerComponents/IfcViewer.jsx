@@ -12,6 +12,9 @@ import {
 } from "@react-three/drei";
 import { Suspense, useState } from "react";
 import React from "react";
+import pan from "../assets/images/pan.jpg";
+import rotate from "../assets/images/rotate.jpg";
+import autorotate from "../assets/images/autorotate.jpg";
 
 function IfcViewer() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
@@ -29,19 +32,19 @@ function IfcViewer() {
           onClick={() => setIsPanningEnabled((prev) => !prev)}
           className={`nav-buttons ${isPanningEnabled ? "active" : ""}`}
         >
-          Pan
+          <img src={pan} alt="Button Icon" />
         </button>
         <button
           onClick={() => setIsRotatingEnabled((prev) => !prev)}
           className={`nav-buttons ${isRotatingEnabled ? "active" : ""}`}
         >
-          Rotate
+          <img src={rotate} alt="Button Icon" />
         </button>
         <button
           onClick={() => setIsAutoRotateEnabled((prev) => !prev)}
           className={`nav-buttons ${isAutoRotateEnabled ? "active" : ""}`}
         >
-          AutoRotate
+          <img src={autorotate} alt="Button Icon" />
         </button>
       </div>
 

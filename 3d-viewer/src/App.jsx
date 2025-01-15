@@ -6,12 +6,11 @@
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-import Navbar from "./NavBarComponents/Navbar";
 import NavItem from "./NavBarComponents/NavItem";
 
-import Home from "./NavMenuComponents/Home";
+import About from "./NavMenuComponents/About";
 import AnalysisResults from "./NavMenuComponents/AnalysisResults";
-import AboutUs from "./NavMenuComponents/AboutUs";
+import Onboarding from "./NavMenuComponents/Onboarding";
 import Contact from "./NavMenuComponents/Contact";
 
 import ModelViewer from "./ModelViewerComponents/ModelViewer";
@@ -25,35 +24,29 @@ function App() {
     <Router>
       <div className="app-container">
         {/* Control Panel */}
-        <Navbar>
-          <NavItem icon="☰">
-            <ul className="dropdown">
-              <DropdownItem to="/" leftIcon="⌂">
-                Home
-              </DropdownItem>
-              <DropdownItem to="/model-viewer">Model Viewer</DropdownItem>
-              <DropdownItem to="/analysis-results">
-                Analysis results
-              </DropdownItem>
-              <DropdownItem to="/about-us" leftIcon="ℹ">
-                About Us
-              </DropdownItem>
-              <DropdownItem to="/contact">Contact</DropdownItem>
-            </ul>
-          </NavItem>
-        </Navbar>
+        <NavItem icon="☰">
+          <ul className="dropdown">
+            <DropdownItem to="/" leftIcon="⌂">
+              About
+            </DropdownItem>
+            <DropdownItem to="/model-viewer">Model viewer</DropdownItem>
+            <DropdownItem to="/analysis-results">Analysis results</DropdownItem>
+            <DropdownItem to="/contact">Contact</DropdownItem>
+            <DropdownItem to="/onboarding">Onboarding</DropdownItem>
+          </ul>
+        </NavItem>
 
         {/* Content Routes */}
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<About />} />
           <Route path="/model-viewer" element={<ModelViewer />}>
             <Route path="ifc" element={<IfcViewer />} />
             <Route path="citygml" element={<CityGMLViewer />} />
             <Route path="point-cloud" element={<PointCloudViewer />} />
           </Route>
           <Route path="/analysis-results" element={<AnalysisResults />} />
-          <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/onboarding" element={<Onboarding />} />
         </Routes>
       </div>
     </Router>
