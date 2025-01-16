@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 /* eslint-disable react/no-unknown-property */
 /* eslint-disable no-unused-vars */
 /*
@@ -8,25 +9,24 @@ Command: npx gltfjsx@6.5.3 paketposthalle.gltf
 import React from "react";
 import { useGLTF } from "@react-three/drei";
 
-export default function Model(props) {
+export default function IFCViewer(props) {
   const { nodes, materials } = useGLTF("/paketposthalle.gltf");
-  const customColor = "darkgrey";
   return (
     <group {...props} dispose={null}>
       <mesh
         geometry={nodes.nodes0.geometry}
         material={materials.material}
-        material-color={customColor}
+        material-color={props.customColor}
       />
       <mesh
         geometry={nodes.nodes1.geometry}
         material={materials.material}
-        material-color={customColor}
+        material-color={props.customColor}
       />
       <mesh
         geometry={nodes.nodes2.geometry}
         material={materials.material}
-        material-color={customColor}
+        material-color={props.customColor}
       />
     </group>
   );

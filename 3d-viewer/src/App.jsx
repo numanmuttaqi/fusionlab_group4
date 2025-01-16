@@ -1,8 +1,3 @@
-/* eslint-disable react/no-children-prop */
-/* eslint-disable react/prop-types */
-/* eslint-disable react/no-unknown-property */
-/* eslint-disable no-unused-vars */
-
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import NavItem from "./NavBarComponents/NavItem";

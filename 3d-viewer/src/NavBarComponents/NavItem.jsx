@@ -6,8 +6,12 @@ import React, { useState } from "react";
 function NavItem(props) {
   const [open, setOpen] = useState(false);
 
-  const toggleDropdown = () => {
-    setOpen(!open);
+  const handleMouseEnter = () => {
+    setOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    setOpen(false);
   };
 
   const closeDropdown = () => {
@@ -16,11 +20,16 @@ function NavItem(props) {
 
   return (
     <li className="nav-item">
-      <a href="#" className="icon-button" onClick={toggleDropdown}>
+      <a href="#" className="icon-button" onMouseEnter={handleMouseEnter}>
         <img src={props.icon} alt="icon" className="nav-icon" />
       </a>
 
-      <ul className={`dropdown ${open ? "open" : ""}`}>{props.children}</ul>
+      <ul
+        className={`dropdown ${open ? "open" : ""}`}
+        onMouseLeave={handleMouseLeave}
+      >
+        {props.children}
+      </ul>
     </li>
   );
 }

@@ -22,7 +22,47 @@ function IfcViewer() {
   const [isRotatingEnabled, setIsRotatingEnabled] = useState(false);
   const [isAutoRotateEnabled, setIsAutoRotateEnabled] = useState(false);
   const { directionalLightIntensity } = useControls({
-    directionalLightIntensity: true,
+    directionalLightIntensity: {
+      value: 4,
+      min: 0,
+      max: 10,
+      step: 1,
+      label: "Directional light",
+    },
+  });
+  const { ambientLightIntensity } = useControls({
+    ambientLightIntensity: {
+      value: 4,
+      min: 0,
+      max: 10,
+      step: 1,
+      label: "Ambient light",
+    },
+  });
+  const { modelColor } = useControls({
+    modelColor: {
+      value: "#362c4e",
+      label: "Model color",
+    },
+  });
+
+  const { environmentPreset } = useControls({
+    environmentPreset: {
+      value: "sunset",
+      options: ["dawn", "night", "studio", "city", "forest"],
+      label: "Environment",
+    },
+  });
+  const { check, axesHelper } = useControls({
+    check: { value: false, label: "Show axes helper" },
+    axesHelper: {
+      value: 3,
+      min: 1,
+      max: 20,
+      step: 2,
+      label: "Axes helper",
+      render: (get) => get("check"),
+    },
   });
 
   return (
@@ -59,10 +99,9 @@ function IfcViewer() {
               <GizmoViewcube />
             </group>
           </GizmoHelper>
-
           <directionalLight intensity={directionalLightIntensity} />
-          <ambientLight intensity={1} />
-          <axesHelper args={[10]} />
+          <ambientLight intensity={ambientLightIntensity} />
+          {check && <axesHelper args={[axesHelper]} />}
           <OrbitControls
             zoomToCursor="true"
             target={[0, 0, 1]}
@@ -73,11 +112,11 @@ function IfcViewer() {
           />
           <mesh scale={0.02} position={[-1, -2, 0]}>
             <Suspense fallback={null}>
-              <IFCViewer />
+              <IFCViewer customColor={modelColor} />
             </Suspense>
             <meshStandardMaterial color="orange" />
           </mesh>
-          <Environment preset="sunset" />
+          <Environment preset={environmentPreset} />
         </Canvas>
       </div>
 
