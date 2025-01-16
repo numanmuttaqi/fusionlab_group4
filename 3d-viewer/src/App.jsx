@@ -5,35 +5,44 @@
 
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-
 import NavItem from "./NavBarComponents/NavItem";
-
 import About from "./NavMenuComponents/About";
 import AnalysisResults from "./NavMenuComponents/AnalysisResults";
 import Onboarding from "./NavMenuComponents/Onboarding";
 import Contact from "./NavMenuComponents/Contact";
-
 import ModelViewer from "./ModelViewerComponents/ModelViewer";
 import IfcViewer from "./ModelViewerComponents/IfcViewer";
 import PointCloudViewer from "./ModelViewerComponents/PointCloudViewer";
 import CityGMLViewer from "./ModelViewerComponents/CityGMLViewer";
 import DropdownItem from "./NavMenuComponents/DropdownItem";
+import hamburger from "../src/assets/images/hamburger-icon.jpg";
+import about from "../src/assets/images/about.png";
+import modelViewer from "../src/assets/images/model-viewer.png";
+import analysis from "../src/assets/images/analysis-results.png";
+import contact from "../src/assets/images/contact.png";
+import onboarding from "../src/assets/images/onboarding.png";
 
 function App() {
   return (
     <Router>
       <div className="app-container">
         {/* Control Panel */}
-        <NavItem icon="☰">
-          <ul className="dropdown">
-            <DropdownItem to="/" leftIcon="⌂">
-              About
-            </DropdownItem>
-            <DropdownItem to="/model-viewer">Model viewer</DropdownItem>
-            <DropdownItem to="/analysis-results">Analysis results</DropdownItem>
-            <DropdownItem to="/contact">Contact</DropdownItem>
-            <DropdownItem to="/onboarding">Onboarding</DropdownItem>
-          </ul>
+        <NavItem icon={hamburger}>
+          <DropdownItem to="/" leftIcon={about}>
+            About
+          </DropdownItem>
+          <DropdownItem to="/model-viewer" leftIcon={modelViewer}>
+            Model viewer
+          </DropdownItem>
+          <DropdownItem to="/analysis-results" leftIcon={analysis}>
+            Analysis results
+          </DropdownItem>
+          <DropdownItem to="/contact" leftIcon={contact}>
+            Contact
+          </DropdownItem>
+          <DropdownItem to="/onboarding" leftIcon={onboarding}>
+            Onboarding
+          </DropdownItem>
         </NavItem>
 
         {/* Content Routes */}

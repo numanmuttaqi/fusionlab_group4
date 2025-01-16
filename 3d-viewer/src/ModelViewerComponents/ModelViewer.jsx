@@ -12,13 +12,13 @@ function ModelViewer() {
         {/* Menu Options  */}
         <div className={`menu-options ${menuOpen ? "show" : ""}`}>
           <Link to="ifc">
-            <button className="menu-option">IFC</button>
+            <button className="menu-option">Paketposthalle</button>
           </Link>
           <Link to="citygml">
-            <button className="menu-option">CityGML</button>
+            <button className="menu-option">City model</button>
           </Link>
           <Link to="point-cloud">
-            <button className="menu-option">Point Cloud</button>
+            <button className="menu-option">Point cloud</button>
           </Link>
         </div>
       </div>

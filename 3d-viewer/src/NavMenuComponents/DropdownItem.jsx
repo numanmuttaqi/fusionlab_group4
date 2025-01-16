@@ -7,8 +7,8 @@ function DropdownItem(props, closeDropdown) {
     <li className="dropdownItem">
       {/* Using Link component here for navigation */}
       <Link to={props.to} className="menu-item" onClick={closeDropdown}>
-        <span className="icon-button" style={{ color: "white" }}>
-          {props.leftIcon}
+        <span className="nav-button" style={{ color: "white" }}>
+          <img src={props.leftIcon} alt="icon" className="nav-icon" />
         </span>
         {props.children}
       </Link>

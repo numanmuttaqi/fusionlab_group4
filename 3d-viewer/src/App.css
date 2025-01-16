@@ -46,9 +46,10 @@ a {
   flex: 0 0 auto;
   background-color: azure;
   text-align: center;
-  height: 40px;
+  height: 60px;
   left: 50%;
   transform: translateX(-50%); /* Adjust for centering */
+  z-index: 2;
 }
 
 .nav-buttons {
@@ -104,15 +105,23 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1.25rem;
-  margin-left: 1.75rem;
+  top: 1.25rem;
+  left: 1.75rem;
+}
+
+.nav-icon {
+  height: 20px;
+  width: 20px;
+  vertical-align: middle;
+  padding: 5px 5px;
+  z-index: 2;
 }
 
 .icon-button {
   --button-size: calc(var(--nav-size) * 0.5);
   width: var(--button-size);
   height: var(--button-size);
-  background-color: #62659b;
+  background-color: var(--bg);
   border-radius: 50%;
   padding: 5px;
   margin: 2px;
@@ -122,8 +131,23 @@ a {
   transition: filter 300ms;
 }
 
+.nav-button {
+  --button-size: calc(var(--nav-size) * 0.5);
+  width: var(--button-size);
+  height: var(--button-size);
+  background-color: #8b7cc1b0;
+  border-radius: 50%;
+  padding: 5px;
+  margin: 2px;
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 300ms;
+}
+
 .icon-button:hover {
-  filter: brightness(1.2);
+  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
 }
 
 .icon-button svg {
@@ -138,13 +162,21 @@ a {
   position: absolute;
   top: 35px;
   width: 300px;
-  transform: translateX(36%);
+  transform: translateX(36%) translateY(-10px); /* Slide up slightly when hidden */
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.3s ease;
   background-color: var(--bg);
   border: var(--border);
   border-radius: var(--border-radius);
   padding: 1rem;
-  transition: height var(--speed) ease;
   z-index: 1;
+  visibility: hidden;
+}
+
+.dropdown.open {
+  transform: translateX(36%) translateY(0); /* Reset the vertical position */
+  opacity: 1; /* Make it visible */
+  visibility: visible; /* Allow interaction */
 }
 
 .dropdownItem {
@@ -160,6 +192,7 @@ a {
   border-radius: var(--border-radius);
   /* transition: background var(--speed); */
   padding: 0.5rem;
+  transition: font-size 0.3s ease;
 }
 
 .menu-item .icon-button {
@@ -168,57 +201,79 @@ a {
 
 .menu-item:hover {
   background-color: var(--bg-color-hover);
+  font-size: 1.1rem;
 }
 
 /* Positioning the toggle menu at the bottom center */
 .toggle-menu {
   position: fixed;
-  bottom: 30px; /* Distance from the bottom */
+  bottom: 30px;
   left: 50%;
-  transform: translateX(-50%); /* Center horizontally */
-  background-color: var(--bg); /* Use the green shade from the CSS variable */
+  transform: translateX(-50%);
+  background-color: var(--bg);
   border-radius: var(--border-radius);
   padding: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 300px; /* Width of the menu (increased for horizontal buttons) */
-  z-index: 9999; /* Keep the menu on top */
+  width: auto;
+  z-index: 9999;
 }
 
 /* Style for the menu options, changing it to flex for horizontal layout */
 .menu-options {
-  display: flex; /* Flexbox enables the horizontal layout */
-  justify-content: space-between; /* Distribute buttons evenly across the width */
-  align-items: center; /* Vertically align buttons */
-  width: 100%; /* Ensure the menu takes up the full width of the container */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 /* Styling individual menu options */
 .menu-option {
-  background-color: transparent; /* Make the background transparent */
-  color: white; /* Text color */
-  padding: 10px 20px; /* Padding around the text for spacing */
-  border: none; /* Remove the border completely */
-  cursor: pointer; /* Change cursor to pointer when hovered */
-  text-align: center; /* Align the text to the center */
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition for hover effects */
-  margin: 0 5px; /* Small gap between buttons */
-  display: inline-block; /* Keep the buttons inline */
-  font-size: 16px; /* Optional: control text size */
+  background-color: transparent;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin: 0 5px;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1rem;
 }
 
 /* Hover effect: change background color and scale the button slightly */
 .menu-option:hover {
-  background-color: var(
-    --bg-color-hover
-  ); /* Add a subtle background change on hover */
-  transform: scale(1.1); /* Slight scale effect for interaction */
+  background-color: var(--bg-color-hover);
+  transform: scale(1.1);
   border-radius: var(--border-radius);
 }
 
 /* Active effect: apply a pressed effect when clicked */
 .menu-option:active {
-  background-color: #444; /* Darker background when clicked */
-  transform: scale(0.95); /* Button shrinks slightly when clicked */
+  background-color: #444;
+  transform: scale(0.95);
+}
+
+.forum {
+  position: absolute;
+  z-index: 1;
+  bottom: 30px;
+  left: 1.75rem;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  background-color: var(--bg);
+  padding: 19px 20px;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.forum-button {
+  padding: 10px 20px;
+}
+
+.forum:hover {
+  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
+  transform: scale(1.1);
 }

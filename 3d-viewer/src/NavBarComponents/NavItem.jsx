@@ -1,5 +1,4 @@
 /* eslint-disable no-unused-vars */
-/* eslint-disable no-undef */
 /* eslint-disable react/prop-types */
 
 import React, { useState } from "react";
@@ -18,10 +17,10 @@ function NavItem(props) {
   return (
     <li className="nav-item">
       <a href="#" className="icon-button" onClick={toggleDropdown}>
-        {props.icon}
+        <img src={props.icon} alt="icon" className="nav-icon" />
       </a>
 
-      {open && props.children}
+      <ul className={`dropdown ${open ? "open" : ""}`}>{props.children}</ul>
     </li>
   );
 }

@@ -15,6 +15,7 @@ import React from "react";
 import pan from "../assets/images/pan.jpg";
 import rotate from "../assets/images/rotate.jpg";
 import autorotate from "../assets/images/autorotate.jpg";
+import Forum from "./Forum";
 
 function IfcViewer() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
@@ -79,6 +80,8 @@ function IfcViewer() {
           <Environment preset="sunset" />
         </Canvas>
       </div>
+
+      <Forum />
     </div>
   );
 }
