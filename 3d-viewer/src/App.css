@@ -10,7 +10,12 @@
 }
 
 body {
-  background-color: azure;
+  background: linear-gradient(
+    to bottom right,
+    rgb(0, 57, 49),
+    rgb(36, 0, 79),
+    black
+  );
   height: 100%;
   width: 100%;
   margin: 0;
@@ -44,7 +49,7 @@ a {
   position: absolute;
   top: 20px;
   flex: 0 0 auto;
-  background-color: azure;
+  background-color: none;
   text-align: center;
   height: 60px;
   left: 50%;
@@ -79,7 +84,7 @@ a {
 }
 
 .nav-buttons:hover {
-  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
+  box-shadow: 0 0 10px rgb(36, 0, 79), 0 0 60px #007bff;
 }
 
 /* .navbar {
@@ -106,7 +111,7 @@ a {
   align-items: center;
   justify-content: center;
   top: 1.25rem;
-  left: 1.75rem;
+  left: 2rem;
 }
 
 .nav-icon {

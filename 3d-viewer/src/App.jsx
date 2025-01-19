@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import NavItem from "./NavBarComponents/NavItem";
 import About from "./NavMenuComponents/About";
 import AnalysisResults from "./NavMenuComponents/AnalysisResults";
-import Onboarding from "./NavMenuComponents/Onboarding";
 import Contact from "./NavMenuComponents/Contact";
 import ModelViewer from "./ModelViewerComponents/ModelViewer";
 import IfcViewer from "./ModelViewerComponents/IfcViewer";
@@ -15,7 +14,6 @@ import about from "../src/assets/images/about.png";
 import modelViewer from "../src/assets/images/model-viewer.png";
 import analysis from "../src/assets/images/analysis-results.png";
 import contact from "../src/assets/images/contact.png";
-import onboarding from "../src/assets/images/onboarding.png";
 
 function App() {
   return (
@@ -35,9 +33,6 @@ function App() {
           <DropdownItem to="/contact" leftIcon={contact}>
             Contact
           </DropdownItem>
-          <DropdownItem to="/onboarding" leftIcon={onboarding}>
-            Onboarding
-          </DropdownItem>
         </NavItem>
 
         {/* Content Routes */}
@@ -50,7 +45,6 @@ function App() {
           </Route>
           <Route path="/analysis-results" element={<AnalysisResults />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/onboarding" element={<Onboarding />} />
         </Routes>
       </div>
     </Router>

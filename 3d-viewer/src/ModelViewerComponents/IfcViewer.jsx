@@ -16,6 +16,7 @@ import pan from "../assets/images/pan.jpg";
 import rotate from "../assets/images/rotate.jpg";
 import autorotate from "../assets/images/autorotate.jpg";
 import Forum from "./Forum";
+import IFCViewer2 from "../../public/IFCViewer2";
 
 function IfcViewer() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
@@ -51,17 +52,6 @@ function IfcViewer() {
       value: "sunset",
       options: ["dawn", "night", "studio", "city", "forest"],
       label: "Environment",
-    },
-  });
-  const { check, axesHelper } = useControls({
-    check: { value: false, label: "Show axes helper" },
-    axesHelper: {
-      value: 3,
-      min: 1,
-      max: 20,
-      step: 2,
-      label: "Axes helper",
-      render: (get) => get("check"),
     },
   });
 
@@ -101,7 +91,6 @@ function IfcViewer() {
           </GizmoHelper>
           <directionalLight intensity={directionalLightIntensity} />
           <ambientLight intensity={ambientLightIntensity} />
-          {check && <axesHelper args={[axesHelper]} />}
           <OrbitControls
             zoomToCursor="true"
             target={[0, 0, 1]}
@@ -112,7 +101,8 @@ function IfcViewer() {
           />
           <mesh scale={0.02} position={[-1, -2, 0]}>
             <Suspense fallback={null}>
-              <IFCViewer customColor={modelColor} />
+              {/* <IFCViewer customColor={modelColor} /> */}
+              <IFCViewer2 />
             </Suspense>
             <meshStandardMaterial color="orange" />
           </mesh>
