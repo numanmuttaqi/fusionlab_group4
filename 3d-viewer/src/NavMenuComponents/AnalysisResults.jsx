@@ -1,5 +1,14 @@
+import Footer from "./Footer";
+
 function AnalysisResults() {
-  return <div>You are on the Analysis Results page!</div>;
+  return (
+    <>
+      <main>
+        <div>You are on the Analysis Results page!</div>
+        <Footer />
+      </main>
+    </>
+  );
 }
 
 export default AnalysisResults;

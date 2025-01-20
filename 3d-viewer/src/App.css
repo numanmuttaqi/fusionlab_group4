@@ -7,19 +7,25 @@
   --border-radius: 8px;
   --speed: 3s;
   --bg-color-hover: hsla(251, 47%, 71%, 0.297);
+  --footer-height: 30px;
+}
+
+html {
+  height: 100%;
 }
 
 body {
   background: linear-gradient(
     to bottom right,
-    rgb(0, 57, 49),
-    rgb(36, 0, 79),
+    rgb(0, 46, 40),
+    rgb(27, 0, 60),
     black
   );
-  height: 100%;
+  min-height: 100vh;
   width: 100%;
   margin: 0;
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
@@ -29,10 +35,18 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  position: relative;
+}
+
+.modelViewer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 canvas {
-  flex: 1 1 auto; /* Fills the remaining space */
   height: 100vh;
 }
 
@@ -84,7 +98,7 @@ a {
 }
 
 .nav-buttons:hover {
-  box-shadow: 0 0 10px rgb(36, 0, 79), 0 0 60px #007bff;
+  box-shadow: 0 0 10px rgb(36, 0, 79), 0 0 60px #1e117c;
 }
 
 /* .navbar {
@@ -105,13 +119,14 @@ a {
 } */
 
 .nav-item {
-  position: relative;
+  position: absolute;
   width: calc(var(--nav-size) * 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
-  top: 1.25rem;
-  left: 2rem;
+  top: 2.1rem;
+  left: 2.1rem;
+  z-index: 2;
 }
 
 .nav-icon {
@@ -152,7 +167,7 @@ a {
 }
 
 .icon-button:hover {
-  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
+  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #1e117c;
 }
 
 .icon-button svg {
@@ -174,7 +189,7 @@ a {
   border: var(--border);
   border-radius: var(--border-radius);
   padding: 1rem;
-  z-index: 1;
+  z-index: 2;
   visibility: hidden;
 }
 
@@ -212,11 +227,12 @@ a {
 /* Positioning the toggle menu at the bottom center */
 .toggle-menu {
   position: fixed;
-  bottom: 30px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   background-color: var(--bg);
   border-radius: var(--border-radius);
+  border: var(--border);
   padding: 10px;
   display: flex;
   justify-content: center;
@@ -261,6 +277,8 @@ a {
   transform: scale(0.95);
 }
 
+/* Forum */
+
 .forum {
   position: absolute;
   z-index: 1;
@@ -281,4 +299,171 @@ a {
 .forum:hover {
   box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
   transform: scale(1.1);
+}
+
+/* Info points */
+
+.point {
+  background: #85c0ff;
+  position: relative;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.point::before {
+  content: "";
+  background: #85c0ff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.point-info {
+  left: 30px;
+  top: -30px;
+  white-space: nowrap;
+  position: absolute;
+  transform: translate(0%, 0%);
+  background: var(--bg);
+  border-radius: var(--border-radius);
+  border: var(--border);
+  padding: 0.3em 0.6em;
+  font-size: 0.9em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.point-info.open {
+  opacity: 1;
+  transform: translateY(0%, 0%); /* Reset the vertical position */
+}
+
+.point-header {
+  font-size: 1.5em;
+  font-weight: bold;
+  padding-left: 10px;
+}
+
+.point-paragraph {
+  font-size: 1em;
+  color: #dbdbdb;
+  padding: 10px;
+}
+
+.point-container.twin-gardens {
+  position: absolute;
+  top: 30%;
+  left: 20%;
+}
+
+.point-container.park {
+  position: absolute;
+  top: 30%;
+  left: 70%;
+}
+
+@keyframes pulse {
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3);
+  }
+}
+
+/* About */
+
+main {
+  color: var(--text-color);
+  overflow-y: auto;
+}
+
+main h1 {
+  font-size: 35px;
+  font-weight: 500;
+}
+
+.hero-section {
+  margin-top: 150px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.hero-section .section-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-content: center;
+}
+
+.content-details {
+  text-align: center;
+  background: #dad6d60e;
+  border-radius: var(--border-radius);
+  width: 85%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.hero-section .content-details {
+  background: none;
+  width: 100%;
+}
+
+.hero-section .content-details h1 {
+  font-size: 40px;
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+.hero-section .content-details h2 {
+  font-size: 80px;
+  margin-top: 0px;
+  font-weight: 500;
+}
+
+.hero-section .content-details h3 {
+  font-size: 20px;
+  margin-top: -20px;
+  font-weight: 500;
+}
+
+.fusion-lab-section {
+  margin-top: 150px;
+}
+
+.paketposthalle-section {
+  margin-top: 50px;
+}
+
+.our-mission-section {
+  margin-top: 50px;
+}
+
+.design-concept-section {
+  margin-top: 50px;
+}
+
+.highrise-news-section {
+  margin-top: 50px;
+  margin-bottom: 100px;
+}
+
+.footer {
+  font-size: 0.9rem;
+  bottom: 5px;
+  position: absolute;
+  color: #c8c8c8b6;
+  height: var(--footer-height);
+  left: 50%;
+  transform: translate(-50%);
 }

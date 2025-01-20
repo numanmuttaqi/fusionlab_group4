@@ -2,7 +2,7 @@
 /* eslint-disable no-unused-vars */
 
 import { useControls } from "leva";
-import IFCViewer from "../../public/IFCViewer";
+import IFCViewer from "../../public/StaticModel";
 import { Canvas } from "@react-three/fiber";
 import {
   Environment,
@@ -16,7 +16,7 @@ import pan from "../assets/images/pan.jpg";
 import rotate from "../assets/images/rotate.jpg";
 import autorotate from "../assets/images/autorotate.jpg";
 import Forum from "./Forum";
-import IFCViewer2 from "../../public/IFCViewer2";
+import IFCModel from "../../public/IFCModel";
 
 function IfcViewer() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
@@ -102,7 +102,7 @@ function IfcViewer() {
           <mesh scale={0.02} position={[-1, -2, 0]}>
             <Suspense fallback={null}>
               {/* <IFCViewer customColor={modelColor} /> */}
-              <IFCViewer2 />
+              <IFCModel />
             </Suspense>
             <meshStandardMaterial color="orange" />
           </mesh>

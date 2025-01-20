@@ -1,11 +1,9 @@
-import React, { useEffect, useRef } from "react";
-import { useThree } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
 import * as OBC from "@thatopen/components";
 import * as WEBIFC from "web-ifc";
 
-const IFCViewer2 = () => {
+const IFCModel = () => {
   const groupRef = useRef();
-  const { scene } = useThree();
 
   useEffect(() => {
     if (!groupRef.current) return;
@@ -52,4 +50,4 @@ const IFCViewer2 = () => {
   return <group ref={groupRef} />;
 };
 
-export default IFCViewer2;
+export default IFCModel;

@@ -9,7 +9,7 @@ Command: npx gltfjsx@6.5.3 paketposthalle.gltf
 import React from "react";
 import { useGLTF } from "@react-three/drei";
 
-export default function IFCViewer(props) {
+export default function StaticModel(props) {
   const { nodes, materials } = useGLTF("/paketposthalle.gltf");
   return (
     <group {...props} dispose={null}>
