@@ -1,5 +1,7 @@
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Joyride from "react-joyride"; // Import Joyride
 import NavItem from "./NavBarComponents/NavItem";
 import About from "./NavMenuComponents/About";
 import AnalysisResults from "./NavMenuComponents/AnalysisResults";
@@ -14,11 +16,92 @@ import about from "../src/assets/images/about.png";
 import modelViewer from "../src/assets/images/model-viewer.png";
 import analysis from "../src/assets/images/analysis-results.png";
 import contact from "../src/assets/images/contact.png";
+import VRViewer from "./ModelViewerComponents/VRViewer";
 
 function App() {
+  const [runTour, setRunTour] = useState(true); // Start the tour
+
+  // Define the steps for the Joyride tour with updated class names
+  const steps = [
+    {
+      target: ".nav-tools", // Select the nav tools container
+      content:
+        "This is your navigation menu. Click here to navigate through the app.",
+      placement: "bottom",
+    },
+    {
+      target: ".nav-tools .pan-button", // Pan button
+      content: "Click here to pan the model.",
+      placement: "bottom",
+    },
+    {
+      target: ".nav-tools .rotate-button", // Rotate button
+      content: "Click here to rotate the model.",
+      placement: "bottom",
+    },
+    {
+      target: ".nav-tools .autorotate-button", // Auto-rotate button
+      content: "Click here to auto-rotate the model.",
+      placement: "bottom",
+    },
+    {
+      target: ".menu-option-ifc", // IFC viewer button (updated class name)
+      content: "Click here to explore the IFC model.",
+      placement: "bottom",
+    },
+    {
+      target: ".menu-option-citygml", // CityGML viewer button (updated class name)
+      content: "Click here to explore 3D city models.",
+      placement: "bottom",
+    },
+    {
+      target: ".menu-option-point-cloud", // Point Cloud viewer button (updated class name)
+      content: "Click here to explore the point cloud data.",
+      placement: "bottom",
+    },
+    {
+      target: ".forum-button", // Forum button
+      content: "Click here to visit the forum.",
+      placement: "bottom",
+    },
+    {
+      target: ".enter-vr-button", // VR button
+      content: "Click here to enter VR mode.",
+      placement: "bottom",
+      hideBackButton: true, // Optional
+      disableBeacon: true,
+    },
+  ];
+
+  // This effect will start the tour when the component is loaded
+  useEffect(() => {
+    setTimeout(() => setRunTour(true), 500); // Adjust the start delay if necessary
+  }, []);
+
   return (
     <Router>
       <div className="app-container">
+        {/* Joyride Component */}
+        <Joyride
+          steps={steps} // Pass steps as defined
+          continuous
+          showSkipButton
+          run={runTour} // Ensure the tour runs only once
+          styles={{
+            options: {
+              arrowColor: "#ffffff",
+              backgroundColor: "#007bff",
+              textColor: "#ffffff",
+              zIndex: 1000,
+            },
+          }}
+          callback={(data) => {
+            if (data.status === "finished" || data.status === "skipped") {
+              setRunTour(false); // Stop the tour once finished or skipped
+            }
+          }}
+        />
+
         {/* Control Panel */}
         <NavItem icon={hamburger}>
           <DropdownItem to="/" leftIcon={about}>
@@ -38,11 +121,26 @@ function App() {
         {/* Content Routes */}
         <Routes>
           <Route path="/" element={<About />} />
-          <Route path="/model-viewer" element={<ModelViewer />}>
-            <Route path="ifc" element={<IfcViewer />} />
-            <Route path="citygml" element={<CityGMLViewer />} />
-            <Route path="point-cloud" element={<PointCloudViewer />} />
+
+          {/* Model viewer route with nested routes */}
+          <Route
+            path="/model-viewer"
+            element={<ModelViewer id="model-viewer" />}
+          >
+            <Route path="ifc" element={<IfcViewer id="ifc-viewer" />} />
+            <Route
+              path="citygml"
+              element={<CityGMLViewer id="citygml-viewer" />}
+            />
+            <Route
+              path="point-cloud"
+              element={<PointCloudViewer id="point-cloud-viewer" />}
+            />
           </Route>
+
+          {/* Direct VR path */}
+          <Route path="/model-viewer/ifc/vr" element={<VRViewer />} />
+
           <Route path="/analysis-results" element={<AnalysisResults />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>

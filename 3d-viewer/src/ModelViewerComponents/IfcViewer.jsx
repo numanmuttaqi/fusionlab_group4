@@ -1,6 +1,3 @@
-/* eslint-disable react/no-unknown-property */
-/* eslint-disable no-unused-vars */
-
 import { useControls } from "leva";
 import { Canvas } from "@react-three/fiber";
 import {
@@ -16,6 +13,7 @@ import rotate from "../assets/images/rotate.jpg";
 import autorotate from "../assets/images/autorotate.jpg";
 import Forum from "./Forum";
 import IFCModel from "../../public/IFCModel";
+import { Link } from "react-router-dom";
 
 function IfcViewer() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
@@ -60,22 +58,35 @@ function IfcViewer() {
       <div className="nav-tools">
         <button
           onClick={() => setIsPanningEnabled((prev) => !prev)}
-          className={`nav-buttons ${isPanningEnabled ? "active" : ""}`}
+          className={`nav-buttons pan-button ${
+            isPanningEnabled ? "active" : ""
+          }`}
         >
-          <img src={pan} alt="Button Icon" />
+          <img src={pan} alt="Pan Button" />
         </button>
         <button
           onClick={() => setIsRotatingEnabled((prev) => !prev)}
-          className={`nav-buttons ${isRotatingEnabled ? "active" : ""}`}
+          className={`nav-buttons rotate-button ${
+            isRotatingEnabled ? "active" : ""
+          }`}
         >
-          <img src={rotate} alt="Button Icon" />
+          <img src={rotate} alt="Rotate Button" />
         </button>
         <button
           onClick={() => setIsAutoRotateEnabled((prev) => !prev)}
-          className={`nav-buttons ${isAutoRotateEnabled ? "active" : ""}`}
+          className={`nav-buttons autorotate-button ${
+            isAutoRotateEnabled ? "active" : ""
+          }`}
         >
-          <img src={autorotate} alt="Button Icon" />
+          <img src={autorotate} alt="Auto-Rotate Button" />
         </button>
+      </div>
+
+      {/* VR Button */}
+      <div className="enter-vr-button-container">
+        <Link to="/model-viewer/ifc/vr">
+          <button className="enter-vr-button">Enter VR</button>
+        </Link>
       </div>
 
       {/* Canvas for the IFC model */}

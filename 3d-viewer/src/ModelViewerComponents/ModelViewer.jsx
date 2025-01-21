@@ -105,16 +105,22 @@ function ModelViewer() {
         className={`toggle-menu ${menuOpen ? "open" : ""}`}
         onClick={() => setMenuOpen(!menuOpen)}
       >
-        {/* Menu Options  */}
+        {/* Menu Options */}
         <div className={`menu-options ${menuOpen ? "show" : ""}`}>
           <Link to="ifc">
-            <button className="menu-option">Paketposthalle</button>
+            <button className="menu-option menu-option-ifc">
+              Paketposthalle
+            </button>
           </Link>
           <Link to="citygml">
-            <button className="menu-option">City model</button>
+            <button className="menu-option menu-option-citygml">
+              City model
+            </button>
           </Link>
           <Link to="point-cloud">
-            <button className="menu-option">Point cloud</button>
+            <button className="menu-option menu-option-point-cloud">
+              Point cloud
+            </button>
           </Link>
         </div>
       </div>
