@@ -8,14 +8,14 @@ function Forum(props) {
   const [open, setOpen] = useState(false);
   const [posts, setPosts] = useState([]);
   const [newPost, setNewPost] = useState("");
-  const [newComment, setComment] = useState("");
+  const [newComments, setNewComments] = useState({}); // Track comments for each post
 
   // Function to handle new post submission
   const handlePost = () => {
     if (newPost.trim() !== "") {
       setPosts([
         ...posts,
-        {text: newPost, likes: 0, comments: []}, // New post structure
+        { text: newPost, likes: 0, comments: [] }, // New post structure
       ]);
       setNewPost(""); // Clear the input field
     }
@@ -28,67 +28,88 @@ function Forum(props) {
     setPosts(updatedPosts);
   };
 
-  // Function to handle comments
-  const handleComment = (index, comment) => {
-    if (comment.trim() !== "") {
+  // Function to handle comment submission
+  const handleComment = (index) => {
+    if (newComments[index]?.trim()) {
       const updatedPosts = [...posts];
-      updatedPost[index].comments.push(comment);
+      updatedPosts[index].comments.push(newComments[index]);
       setPosts(updatedPosts);
-      setComment("");
+      setNewComments({ ...newComments, [index]: "" });
     }
   };
 
   return (
     <div className="forum">
-      <a href="#" className="forum-button" onClick={(e) => {
-        e.preventDefault(); // prevent the default link behaviour
-        setOpen(!open);
-      }}>
+      <a
+        href="#"
+        className="forum-button"
+        onClick={(e) => {
+          e.preventDefault();
+          setOpen(!open);
+        }}
+      >
         FORUM
       </a>
+  
       {open && (
         <div className="forum-popup">
           <h2>Citizen Forum</h2>
-
-          {/* Input for new post */}
-          <div className="new-post">
-            <textarea value={newPost} onChange={(e) => setNewPost(e.target.value)} placeholder="Share your idea with us!"
-            ></textarea>
-            <button onClick={handlePost}>Post</button>
+  
+          {/* Section for Like and Comment count */}
+          <div className="forum-stats">
+            <div className="stat-item">
+              <span className="icon">❤️</span> 99+
+            </div>
+            <div className="stat-item">
+              <span className="icon">💬</span> 99+
+            </div>
           </div>
 
-          {/* Display all posts */}
-          <div className="posts">
-            {posts.map((post, index) => (
-              <div key={index} className="post">
-                <p>{post.text}</p>
-                <div className="post-actions">
-                  <button onClick={() => handleLike(index)}>
+          {/* Posts Section */}
+          <div className="forum-content">
+            <div className="forum-posts">
+              {posts.map((post, index) => (
+                <div key={index} className="post">
+                  <p>{post.text}</p>
+                  <button className="like-btn" onClick={() => handleLike(index)}>
                     Like ({post.likes})
                   </button>
                   <div className="comments-section">
                     <h4>Comments</h4>
-                    {post.comments.map((comment, i) => (
-                      <p key={i}>- {comment}</p>
-                    ))}
+                    {post.comments.length > 0 ? (
+                      post.comments.map((comment, i) => <p key={i}>- {comment}</p>)
+                    ) : (
+                      <p>No comments yet</p>
+                    )}
                     <input
-                    type="text"
-                    placeholder="Add a comment ..."
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        handleComment(index, e.target.value);
-                        e.target.value = ""; // Clear the comment input
+                      type="text"
+                      placeholder="Add a comment ..."
+                      value={newComments[index] || ""}
+                      onChange={(e) =>
+                        setNewComments({ ...newComments, [index]: e.target.value })
                       }
-                    }}
                     />
+                    <button onClick={() => handleComment(index)}>Post</button>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+  
+          {/* Form input new post */}
+          <div className="new-post">
+            <textarea
+              value={newPost}
+              onChange={(e) => setNewPost(e.target.value)}
+              placeholder="Share your idea with us!"
+            ></textarea>
+            <button className="post-btn" onClick={handlePost}>
+              POST
+            </button>
           </div>
         </div>
       )}
-     </div>
+    </div>
   );
 }
 
