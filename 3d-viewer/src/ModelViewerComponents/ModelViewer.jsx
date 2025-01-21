@@ -1,11 +1,11 @@
 /* eslint-disable react/no-unknown-property */
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useState, Suspense } from "react";
-import StaticModel from "../../public/StaticModel";
 import { Canvas } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
+import IFCModel from "../../public/IFCModel";
 
 function ModelViewer() {
   const [menuOpen, setMenuOpen] = useState(false); // State for toggling the menu
@@ -18,16 +18,12 @@ function ModelViewer() {
       {showCanvas && (
         <div className="staticModelContainer" style={{ height: "100vh" }}>
           <InfoPoint />
-          <Canvas>
-            <directionalLight intensity={1.5} position={[5, 10, 7]} />
-            <ambientLight intensity={0.8} />
+          <Canvas camera={{ position: [1, 2, 4] }}>
+            <directionalLight intensity={1} position={[5, 10, 7]} />
+            <ambientLight intensity={0.1} />
             <Suspense fallback={<div>Loading Model...</div>}>
-              <mesh
-                scale={0.03}
-                position={[-2.5, -2, -4]}
-                rotation={[Math.PI / 30, Math.PI * 1.8, -0.1]}
-              >
-                <StaticModel customColor="lightblue" />
+              <mesh scale={0.03} position={[-3, -1, -2]}>
+                <IFCModel />
                 <meshStandardMaterial color="blue" />
               </mesh>
             </Suspense>

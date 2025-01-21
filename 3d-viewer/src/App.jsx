@@ -28,7 +28,7 @@ function App() {
             Model viewer
           </DropdownItem>
           <DropdownItem to="/analysis-results" leftIcon={analysis}>
-            Analysis results
+            Analyses
           </DropdownItem>
           <DropdownItem to="/contact" leftIcon={contact}>
             Contact

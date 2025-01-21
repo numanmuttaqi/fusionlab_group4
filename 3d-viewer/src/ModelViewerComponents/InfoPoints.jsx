@@ -21,8 +21,8 @@ function InfoPoint() {
       capacity: "300 people",
     },
     {
-      id: "park",
-      label: "Park",
+      id: "garden-of-eden",
+      label: "Garden of Eden",
       area: "85m²",
       floors: 2,
       functions: ["Residential", "Commercial"],

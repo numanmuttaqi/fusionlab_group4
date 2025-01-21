@@ -25,7 +25,7 @@ const IFCModel = () => {
 
       // Fetch and load the IFC file
       try {
-        const response = await fetch("../public/ifc/models/paketposthalle.ifc");
+        const response = await fetch("../public/ifc/models/ourModel.ifc");
         const buffer = await response.arrayBuffer();
         const model = await fragmentIfcLoader.load(new Uint8Array(buffer));
 

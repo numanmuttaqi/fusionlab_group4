@@ -2,7 +2,6 @@
 /* eslint-disable no-unused-vars */
 
 import { useControls } from "leva";
-import IFCViewer from "../../public/StaticModel";
 import { Canvas } from "@react-three/fiber";
 import {
   Environment,
@@ -24,19 +23,19 @@ function IfcViewer() {
   const [isAutoRotateEnabled, setIsAutoRotateEnabled] = useState(false);
   const { directionalLightIntensity } = useControls({
     directionalLightIntensity: {
-      value: 4,
+      value: 1,
       min: 0,
-      max: 10,
-      step: 1,
+      max: 4,
+      step: 0.5,
       label: "Directional light",
     },
   });
   const { ambientLightIntensity } = useControls({
     ambientLightIntensity: {
-      value: 4,
+      value: 0.1,
       min: 0,
-      max: 10,
-      step: 1,
+      max: 1,
+      step: 0.1,
       label: "Ambient light",
     },
   });
@@ -99,9 +98,8 @@ function IfcViewer() {
             enableRotate={isRotatingEnabled}
             autoRotate={isAutoRotateEnabled}
           />
-          <mesh scale={0.02} position={[-1, -2, 0]}>
+          <mesh scale={0.03} position={[-3, -1.5, -1]}>
             <Suspense fallback={null}>
-              {/* <IFCViewer customColor={modelColor} /> */}
               <IFCModel />
             </Suspense>
             <meshStandardMaterial color="orange" />
