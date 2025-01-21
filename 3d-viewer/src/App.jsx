@@ -24,7 +24,7 @@ function App() {
           <DropdownItem to="/" leftIcon={about}>
             About
           </DropdownItem>
-          <DropdownItem to="/model-viewer" leftIcon={modelViewer}>
+          <DropdownItem to="/model-viewer/" leftIcon={modelViewer}>
             Model viewer
           </DropdownItem>
           <DropdownItem to="/analysis-results" leftIcon={analysis}>
