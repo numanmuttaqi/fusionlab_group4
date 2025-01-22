@@ -1,13 +1,8 @@
 /* eslint-disable react/no-unknown-property */
 import { useControls } from "leva";
 import { Canvas } from "@react-three/fiber";
-import {
-  Environment,
-  GizmoHelper,
-  GizmoViewcube,
-  OrbitControls,
-} from "@react-three/drei";
-import { Suspense, useState } from "react";
+import { GizmoHelper, GizmoViewcube, OrbitControls } from "@react-three/drei";
+import { Suspense, useState, useEffect } from "react";
 import pan from "../assets/images/pan.jpg";
 import rotate from "../assets/images/rotate.jpg";
 import autorotate from "../assets/images/autorotate.jpg";
@@ -19,7 +14,17 @@ function IfcViewer() {
   const [isPanningEnabled, setIsPanningEnabled] = useState(false);
   const [isRotatingEnabled, setIsRotatingEnabled] = useState(false);
   const [isAutoRotateEnabled, setIsAutoRotateEnabled] = useState(false);
-  const { directionalLightIntensity } = useControls({
+  const {
+    directionalLightIntensity,
+    ambientLightIntensity,
+    positionX,
+    positionY,
+    positionZ,
+    scaleX,
+    scaleY,
+    scaleZ,
+    backgroundColor,
+  } = useControls({
     directionalLightIntensity: {
       value: 1,
       min: 0,
@@ -27,8 +32,6 @@ function IfcViewer() {
       step: 0.5,
       label: "Directional light",
     },
-  });
-  const { ambientLightIntensity } = useControls({
     ambientLightIntensity: {
       value: 0.1,
       min: 0,
@@ -36,15 +39,23 @@ function IfcViewer() {
       step: 0.1,
       label: "Ambient light",
     },
-  });
-
-  const { environmentPreset } = useControls({
-    environmentPreset: {
-      value: "sunset",
-      options: ["dawn", "night", "studio", "city", "forest"],
-      label: "Environment",
+    positionX: { value: -3, min: -10, max: 10, step: 0.1, label: "Position X" },
+    positionY: {
+      value: -1.5,
+      min: -10,
+      max: 10,
+      step: 0.1,
+      label: "Position Y",
     },
+    positionZ: { value: -1, min: -10, max: 10, step: 0.1, label: "Position Z" },
+    scaleX: { value: 0.03, min: 0.01, max: 0.1, step: 0.01, label: "Scale X" },
+    scaleY: { value: 0.03, min: 0.01, max: 0.1, step: 0.01, label: "Scale Y" },
+    scaleZ: { value: 0.03, min: 0.01, max: 0.1, step: 0.01, label: "Scale Z" },
+    backgroundColor: "",
   });
+  useEffect(() => {
+    document.querySelector("canvas").style.background = backgroundColor;
+  }, [backgroundColor]);
 
   return (
     <div>
@@ -101,13 +112,15 @@ function IfcViewer() {
             enableRotate={isRotatingEnabled}
             autoRotate={isAutoRotateEnabled}
           />
-          <mesh scale={0.03} position={[-3, -1.5, -1]}>
+          {/* position={[-3, -1.5, -1]} */}
+          <mesh
+            scale={[scaleX, scaleY, scaleZ]}
+            position={[positionX, positionY, positionZ]}
+          >
             <Suspense fallback={null}>
               <IFCModel />
             </Suspense>
-            <meshStandardMaterial color="orange" />
           </mesh>
-          <Environment preset={environmentPreset} />
         </Canvas>
       </div>
 
