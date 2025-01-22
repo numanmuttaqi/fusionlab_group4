@@ -770,6 +770,7 @@ main h1 {
   align-items: center;
   height: 100vh;
   text-align: center;
+  padding: 40px 20px;
 }
 
 .contact-title {
@@ -778,6 +779,7 @@ main h1 {
   margin-bottom: 0;
   color: white;
   margin-top: 0;
+  /* margin-left: 500px; */
 }
 
 .contact-container {
@@ -785,7 +787,6 @@ main h1 {
   flex-direction: column;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
   padding: 20px;
 }
 
@@ -795,7 +796,6 @@ main h1 {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 20px;
   width: 100%;
-  max-width: 400px;
   box-sizing: border-box;
 }
 
@@ -849,10 +849,88 @@ main h1 {
   text-align: left;
 }
 
+.form-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px; /* Jarak antara kolom kiri dan kanan */
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Bagian kiri untuk nama dan email */
+.form-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 45%; /* Batasi lebar untuk kolom kiri */
+}
+
+/* Bagian kanan untuk saran */
+.form-right {
+  display: flex;
+  flex: 1;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Gaya untuk input teks dan textarea */
+.form-left input,
+.form-right textarea {
+  padding: 5px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #1e1e2e;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.form-left input::placeholder,
+.form-right textarea::placeholder {
+  color: #888;
+  opacity: 0.8;
+}
+
+.form-right textarea {
+  margin-bottom: -15px;
+  resize: none;
+  width: 448px;
+  height: 65px;
+}
+
+/* Tombol submit di bawah form */
+.form-container button {
+  max-width: 200px;
+  padding: 15px;
+  background-color: #8b7cc1b0;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+}
+
+.form-container button:hover {
+  background-color: #0056b3;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .contact-container {
       flex-direction: column;
       align-items: center;
+  }
+  .form-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-left,
+  .form-right {
+    max-width: 100%;
   }
 }
