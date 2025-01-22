@@ -19,7 +19,16 @@ function Home() {
           <div className="section-content">
             <div className="content-details">
               <h1>What is Fusion Lab?</h1>
-              <p>Text here.</p>
+              <p style={{ textAlign: "justify" }}>
+                Fusion Lab is a practical workspace where various disciplines
+                come together to tackle real-world problems in construction
+                engineering. It focuses on areas like digital innovation,
+                transformation, and utilising information systems and databases.
+                The lab combines different areas of expertise to develop
+                solutions using advanced tools and methods, helping participants
+                gain hands-on experience in solving complex challenges in the
+                construction informatics world.
+              </p>
             </div>
           </div>
         </section>
@@ -27,7 +36,29 @@ function Home() {
           <div className="section-content">
             <div className="content-details">
               <h1>The history of Paketposthalle</h1>
-              <p>Text here.</p>
+              <p style={{ textAlign: "justify", fontStyle: "italic" }}>
+                “(Paketposthalle) is maintained as a cultural and historical
+                monument. It is a significant architectural landmark in Munich.”
+              </p>
+              <p style={{ textAlign: "justify" }}>
+                <i> Paketposthalle</i> is situated within Munich’s growth
+                corridor between the major stations Hauptbahnhof and Pasing. It
+                is a significant architectural landmark, constructed between
+                1965 and 1969. Initially a logistics hub for rail-bound postal
+                operations. Its shift to trucks led to the repurposing of the
+                site. Today, the Packetposthalle is a part of the larger
+                “Central Railway Lands” project. This project is a significant
+                urban redevelopment initiative aimed at transforming former
+                railway areas between the main railway station (Hbf) and Pasing
+                into vibrant, mixed-use neighborhoods.
+              </p>
+              <p style={{ textAlign: "justify" }}>
+                Today, the <i> Paketposthalle</i> is a part of the larger
+                “Central Railway Lands” project. This project is a significant
+                urban redevelopment initiative aimed at transforming former
+                railway areas between the main railway station (Hbf) and Pasing
+                into vibrant, mixed-use neighborhoods.
+              </p>
             </div>
           </div>
         </section>
@@ -35,7 +66,17 @@ function Home() {
           <div className="section-content">
             <div className="content-details">
               <h1>Our mission</h1>
-              <p>Text here.</p>
+              <p style={{ textAlign: "justify" }}>
+                Our mission is to transform <i> Paketposthalle</i> into a
+                sustainable, community-driven, and innovative mixed-use space.
+                By integrating cutting-edge technology and urban design
+                principles, the project prioritizes ecological building
+                practices, accessible public spaces, and smart mobility
+                solutions. Through a dedicated web app, citizens are empowered
+                to actively shape the development process, ensuring the project
+                reflects collective aspirations while setting a benchmark for
+                sustainable urban planning in Munich.
+              </p>
             </div>
           </div>
         </section>
@@ -50,8 +91,21 @@ function Home() {
         <section className="highrise-news-section">
           <div className="section-content">
             <div className="content-details">
-              <h1>Munich highrise insights</h1>
-              <p>Text here.</p>
+              <h1>Munich and Highrise</h1>
+              <p style={{ textAlign: "justify" }}>
+                Munich, known for its historic skyline and landmarks like the
+                <i> Frauenkirche</i>, has long upheld a 100-meter height limit.
+                Recent housing pressures, however, have led to selective
+                relaxation of these restrictions, sparking debate. Critics argue
+                high-rises could overshadow historic landmarks and disrupt the
+                city’s traditional aesthetic. Proponents highlight the benefits
+                of densification, including combating urban sprawl, preserving
+                green spaces, and aligning with Germany’s sustainability goals.
+                Developments in areas like the “Central Railway Lands” promise
+                optimized, mixed-use spaces that reduce commutes and promote
+                connectivity. Thoughtful high-rise designs offer a chance to
+                harmonize Munich’s heritage with sustainable urban growth.
+              </p>
             </div>
           </div>
         </section>
