@@ -762,3 +762,179 @@ main h1 {
   box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
   transform: scale(1.1);
 }
+
+/* Contact */
+.contact-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.contact-title {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 0;
+  color: white;
+  margin-top: 0;
+  /* margin-left: 500px; */
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.card {
+  background: var(--bg);
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Developer container to align images in a row */
+.developer-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Individual developer card */
+.developer-card {
+  margin-top: 10px;
+  text-align: center;
+  color: #000;
+}
+.developer-card:hover {
+  transform: scale(1.3);
+  background-color: #8b7cc1b0;
+  border-radius: 10px;
+  color: white;
+}
+
+
+/* Developer image style */
+.developer-photo {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  /* background-color: white; */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Developer name */
+.developer-card h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: -13px;
+}
+
+/* Developer role */
+.developer-card p {
+  font-size: 1rem;
+  color: rgb(204, 204, 204);
+  font-style: italic;
+}
+
+.right-card {
+  text-align: left;
+}
+
+.form-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px; /* Jarak antara kolom kiri dan kanan */
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Bagian kiri untuk nama dan email */
+.form-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 45%; /* Batasi lebar untuk kolom kiri */
+}
+
+/* Bagian kanan untuk saran */
+.form-right {
+  display: flex;
+  flex: 1;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Gaya untuk input teks dan textarea */
+.form-left input,
+.form-right textarea {
+  padding: 5px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #1e1e2e;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.form-left input::placeholder,
+.form-right textarea::placeholder {
+  color: #888;
+  opacity: 0.8;
+}
+
+.form-right textarea {
+  margin-bottom: -15px;
+  resize: none;
+  width: 448px;
+  height: 65px;
+}
+
+/* Tombol submit di bawah form */
+.form-container button {
+  max-width: 200px;
+  padding: 15px;
+  background-color: #8b7cc1b0;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+}
+
+.form-container button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .contact-container {
+      flex-direction: column;
+      align-items: center;
+  }
+  .form-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-left,
+  .form-right {
+    max-width: 100%;
+  }
+}
