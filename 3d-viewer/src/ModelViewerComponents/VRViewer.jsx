@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+/* eslint-disable react/no-unknown-property */
+/* eslint-disable react/prop-types */
+import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { VRButton, XR, useXREvent } from "@react-three/xr"; // VR support and interactions
 import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader";
 import { OrbitControls } from "@react-three/drei"; // Optional: OrbitControls for non-VR testing
-import * as THREE from "three";
 
 // MovableModel to allow interaction with the model in VR
 const MovableModel = ({ model }) => {

@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unknown-property */
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useState, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
@@ -5,6 +6,7 @@ import { Environment } from "@react-three/drei";
 import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
 import IFCModel from "../../public/IFCModel";
+import LLM from "./LLM";
 
 function ModelViewer() {
   const [menuOpen, setMenuOpen] = useState(false); // State for toggling the menu
@@ -29,6 +31,7 @@ function ModelViewer() {
             </Suspense>
             <Environment preset="city" />
           </Canvas>
+          <LLM />
         </div>
       )}
 
@@ -57,10 +60,8 @@ function ModelViewer() {
         </div>
       </div>
 
-      {/* Outlet for nested routes (IfcViewer, CityGMLViewer, etc.) */}
       <Outlet />
 
-      {/* Footer */}
       <Footer />
     </div>
   );

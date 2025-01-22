@@ -1,7 +1,7 @@
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { useState, useEffect } from "react";
-import Joyride from "react-joyride"; // Import Joyride
+import Joyride from "react-joyride";
 import NavItem from "./NavBarComponents/NavItem";
 import About from "./NavMenuComponents/About";
 import AnalysisResults from "./NavMenuComponents/AnalysisResults";
@@ -89,10 +89,37 @@ function App() {
           run={runTour} // Ensure the tour runs only once
           styles={{
             options: {
-              arrowColor: "#ffffff",
-              backgroundColor: "#007bff",
-              textColor: "#ffffff",
+              arrowColor: "#629b87",
+              backgroundColor: "#dadce1",
+              textColor: "black",
               zIndex: 1000,
+            },
+            tooltip: {
+              border: "4px solid #629b87",
+              borderRadius: "8px",
+            },
+            tooltipContent: {
+              fontSize: "18px",
+              fontWeight: "500",
+            },
+            buttonSkip: {
+              color: "#629b87",
+              backgroundColor: "#dadce1",
+              border: "none",
+              fontSize: "16px",
+            },
+            buttonBack: {
+              color: "#629b87",
+              backgroundColor: "#dadce1",
+              border: "none",
+              marginRight: "10px",
+            },
+            buttonNext: {
+              color: "#fff",
+              backgroundColor: "#629b87",
+              border: "none",
+              padding: "8px 16px",
+              borderRadius: "4px",
             },
           }}
           callback={(data) => {

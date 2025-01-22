@@ -1,4 +1,5 @@
 import Footer from "./Footer";
+import ourModel from "../assets/images/ourModel.png";
 
 function Home() {
   return (
@@ -6,8 +7,9 @@ function Home() {
       <main>
         <section className="hero-section">
           <div className="section-content">
+            <img src={ourModel} style={{ width: "700px", height: "auto" }} />
             <div className="content-details">
-              <h1>Fusion Lab</h1>
+              <h1>FUSION LAB</h1>
               <h2>Paketposthalle</h2>
               <h3>Group 4</h3>
             </div>

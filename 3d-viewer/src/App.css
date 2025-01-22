@@ -105,11 +105,11 @@ a {
 }
 
 .nav-buttons.active {
-  border: 3px solid rgb(57, 46, 143);
+  border: 3px solid rgb(32, 157, 28);
 }
 
 .nav-buttons:hover {
-  box-shadow: 0 0 10px rgb(36, 0, 79), 0 0 60px #1e117c;
+  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
 }
 
 /* .navbar {
@@ -293,8 +293,8 @@ a {
 .forum {
   position: absolute;
   z-index: 1;
-  bottom: 30px;
-  left: 1.75rem;
+  bottom: 50px;
+  left: 2.5rem;
   border: var(--border);
   border-radius: var(--border-radius);
   background-color: var(--bg);
@@ -315,10 +315,9 @@ a {
 /* Positioning the Enter VR button at the bottom-right of the page */
 .enter-vr-button-container {
   position: absolute;
+  top: 1.8rem;
   z-index: 1;
-  bottom: 790px; /* Adjusted for vertical position */
-  right: 25.75rem; /* Moves it to the right side */
-  border: var(--border);
+  right: 30%; /* Moves it to the right side */
   border-radius: var(--border-radius);
   background-color: var(--bg);
   padding: 0;
@@ -331,7 +330,7 @@ a {
   font-size: 16px;
   background-color: var(--bg-accent); /* Matching color style */
   color: var(--text-color); /* Ensures text is light */
-  border: none;
+  border: 2px solid #ccc;
   border-radius: var(--border-radius); /* Same as forum button */
   cursor: pointer;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
@@ -339,7 +338,6 @@ a {
 }
 
 .enter-vr-button:hover {
-  background-color: var(--bg-color-hover); /* Background color on hover */
   box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff; /* Hover shadow */
   transform: scale(1.1); /* Slight hover scaling effect */
 }
@@ -369,7 +367,7 @@ a {
   border-radius: var(--border-radius);
   padding: 1rem;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  z-index: 1;
+  z-index: 3;
   display: flex;
   flex-direction: column;
 }
@@ -382,6 +380,7 @@ a {
   color: black;
   max-height: 400px;
   margin-bottom: 15px;
+  z-index: 3;
 }
 /* change the width of scrollbar */
 .forum-content::-webkit-scrollbar,
@@ -655,7 +654,7 @@ main h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  align-content: center;
+  gap: 2rem;
 }
 
 .content-details {
@@ -671,6 +670,7 @@ main h1 {
 .hero-section .content-details {
   background: none;
   width: 100%;
+  text-align: end;
 }
 
 .hero-section .content-details h1 {
@@ -680,14 +680,14 @@ main h1 {
 }
 
 .hero-section .content-details h2 {
-  font-size: 80px;
+  font-size: 70px;
   margin-top: 0px;
   font-weight: 500;
 }
 
 .hero-section .content-details h3 {
   font-size: 20px;
-  margin-top: -20px;
+  margin-top: -30px;
   font-weight: 500;
 }
 
@@ -720,4 +720,28 @@ main h1 {
   height: var(--footer-height);
   left: 50%;
   transform: translate(-50%);
+}
+
+/* LLM */
+
+.LLM {
+  position: absolute;
+  z-index: 1;
+  bottom: 50px;
+  right: 2.5rem;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  background-color: var(--bg);
+  padding: 19px 20px;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.LLM-button {
+  padding: 10px 20px;
+}
+
+.LLM:hover {
+  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
+  transform: scale(1.1);
 }

@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unknown-property */
 import { useControls } from "leva";
 import { Canvas } from "@react-three/fiber";
 import {
@@ -7,7 +8,6 @@ import {
   OrbitControls,
 } from "@react-three/drei";
 import { Suspense, useState } from "react";
-import React from "react";
 import pan from "../assets/images/pan.jpg";
 import rotate from "../assets/images/rotate.jpg";
 import autorotate from "../assets/images/autorotate.jpg";
@@ -35,12 +35,6 @@ function IfcViewer() {
       max: 1,
       step: 0.1,
       label: "Ambient light",
-    },
-  });
-  const { modelColor } = useControls({
-    modelColor: {
-      value: "#362c4e",
-      label: "Model color",
     },
   });
 
@@ -92,10 +86,8 @@ function IfcViewer() {
       {/* Canvas for the IFC model */}
       <div style={{ height: "100vh" }}>
         <Canvas camera={{ position: [1, 2, 4] }}>
-          <GizmoHelper alignment="bottom-right" margin={[100, 100]}>
+          <GizmoHelper alignment="bottom-right" margin={[140, 50]}>
             <group position={[0, 80, 0]}>
-              {" "}
-              {/* Adjusted position */}
               <GizmoViewcube />
             </group>
           </GizmoHelper>
