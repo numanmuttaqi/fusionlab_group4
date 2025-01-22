@@ -761,3 +761,98 @@ main h1 {
   box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
   transform: scale(1.1);
 }
+
+/* Contact */
+.contact-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.contact-title {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 0;
+  color: white;
+  margin-top: 0;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: var(--bg);
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+/* Developer container to align images in a row */
+.developer-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Individual developer card */
+.developer-card {
+  margin-top: 10px;
+  text-align: center;
+  color: #000;
+}
+.developer-card:hover {
+  transform: scale(1.3);
+}
+
+
+/* Developer image style */
+.developer-photo {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  /* background-color: white; */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Developer name */
+.developer-card h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: -13px;
+}
+
+/* Developer role */
+.developer-card p {
+  font-size: 1rem;
+  color: #8b7cc1b0;
+  font-style: italic;
+}
+
+.right-card {
+  text-align: left;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .contact-container {
+      flex-direction: column;
+      align-items: center;
+  }
+}
