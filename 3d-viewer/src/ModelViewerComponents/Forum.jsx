@@ -9,6 +9,7 @@ function Forum(props) {
   const [posts, setPosts] = useState([]);
   const [newPost, setNewPost] = useState("");
   const [newComments, setNewComments] = useState({}); // Track comments for each post
+  const [globalLikes, setGlobalLikes] = useState(0);
 
   // Function to handle new post submission
   const handlePost = () => {
@@ -38,6 +39,13 @@ function Forum(props) {
     }
   };
 
+    // Function to handle global like
+    const handleGlobalLike = () => {
+      const updatedLikes = globalLikes + 1;
+      setGlobalLikes(updatedLikes);
+      localStorage.setItem("globalLikes", updatedLikes); 
+    };
+
   return (
     <div className="forum">
       <a
@@ -55,13 +63,13 @@ function Forum(props) {
         <div className="forum-popup">
           <h2>Citizen Forum</h2>
   
-          {/* Section for Like and Comment count */}
-          <div className="forum-stats">
-            <div className="stat-item">
-              <span className="icon">❤️</span> 99+
+         {/* Section for Like and Comment count */}
+         <div className="forum-stats">
+            <div className="stat-item" onClick={handleGlobalLike} style={{ cursor: "pointer" }}>
+              <span className="icon">❤️</span> {globalLikes}
             </div>
             <div className="stat-item">
-              <span className="icon">💬</span> 99+
+              <span className="icon">💬</span> {posts.length}
             </div>
           </div>
 
@@ -71,9 +79,17 @@ function Forum(props) {
               {posts.map((post, index) => (
                 <div key={index} className="post">
                   <p>{post.text}</p>
-                  <button className="like-btn" onClick={() => handleLike(index)}>
-                    Like ({post.likes})
-                  </button>
+                   {/* Like button replaced with love icon */}
+                  <div className="post-stats">
+                    <span 
+                      className="icon love-icon" 
+                      onClick={() => handleLike(index)} 
+                      style={{ cursor: "pointer" }}
+                    >
+                      ❤️
+                    </span>
+                    <span className="like-count">{post.likes}</span>
+                  </div>
                   <div className="comments-section">
                     <h4>Comments</h4>
                     {post.comments.length > 0 ? (
