@@ -51,7 +51,7 @@ const VRViewer = () => {
     // Load the OBJ model
     const loader = new OBJLoader();
     loader.load(
-      "/paketposthalle.obj", // Path to your OBJ file (updated to match XrCubeContainer)
+      "/public/ourModel.obj", // Path to your OBJ file (updated to match XrCubeContainer)
       (object) => {
         // On load
         object.scale.set(0.1, 0.1, 0.1); // Scale the model to fit the scene

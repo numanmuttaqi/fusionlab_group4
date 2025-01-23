@@ -1,12 +1,9 @@
+import pointcloud from "../assets/images/pointcloud.jpg";
+
 function PointCloudViewer() {
   return (
     <div className="point-cloud-page">
-      <h1>Point Cloud</h1>
-      <p>
-        This page is empty for now. we will add the point cloud content here
-        later.
-      </p>{" "}
-      {/* <--- Empty placeholder content */}
+      <img src={pointcloud} style={{ width: "100vw", marginTop: "-30px" }} />
     </div>
   );
 }
