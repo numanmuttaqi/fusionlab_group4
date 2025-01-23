@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable react/no-unknown-property */
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useState, Suspense } from "react";
@@ -7,6 +8,7 @@ import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
 import IFCModel from "../../public/IFCModel";
 import LLM from "./LLM";
+import ourModel from "../assets/images/static-model.png";
 
 function ModelViewer() {
   const [menuOpen, setMenuOpen] = useState(false); // State for toggling the menu
@@ -18,9 +20,24 @@ function ModelViewer() {
     <div className="modelViewer">
       {/* Only show the canvas if we're on the root model-viewer path */}
       {showCanvas && (
-        <div className="staticModelContainer" style={{ height: "100vh" }}>
+        <div
+          className="staticModelContainer"
+          style={{
+            height: "100vh",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           <InfoPoint />
-          <Canvas camera={{ position: [1, 2, 4] }}>
+          <img
+            src={ourModel}
+            style={{
+              width: "700px",
+              height: "auto",
+            }}
+          ></img>
+          {/* <Canvas camera={{ position: [1, 2, 4] }}>
             <directionalLight intensity={1} position={[5, 10, 7]} />
             <ambientLight intensity={0.1} />
             <Suspense fallback={<div>Loading Model...</div>}>
@@ -30,7 +47,7 @@ function ModelViewer() {
               </mesh>
             </Suspense>
             <Environment preset="city" />
-          </Canvas>
+          </Canvas> */}
           <LLM />
         </div>
       )}

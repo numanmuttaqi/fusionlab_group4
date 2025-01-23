@@ -573,7 +573,7 @@ a {
 .point-container.twin-gardens {
   position: absolute;
   top: 22%;
-  left: 41%;
+  left: 43%;
 }
 
 .point-info.twin-gardens {
@@ -583,7 +583,7 @@ a {
 
 .point-container.garden-of-eden {
   position: absolute;
-  top: 40%;
+  top: 36%;
   left: 44%;
 }
 
@@ -595,20 +595,20 @@ a {
 
 .point-container.g-residence {
   position: absolute;
-  top: 28%;
-  left: 55%;
+  top: 21%;
+  left: 60%;
 }
 
 .point-info.g-residence {
-  left: 20px;
-  top: -200px;
+  left: 25px;
+  top: -170px;
   z-index: 2;
 }
 
 .point-container.m-residence {
   position: absolute;
-  top: 28%;
-  left: 62%;
+  top: 25%;
+  left: 65%;
 }
 
 .point-info.m-residence {
@@ -618,8 +618,8 @@ a {
 
 .point-container.c-hall {
   position: absolute;
-  top: 50%;
-  left: 62%;
+  top: 45%;
+  left: 55%;
 }
 
 .point-info.c-hall {
@@ -630,8 +630,8 @@ a {
 
 .point-container.a-residence {
   position: absolute;
-  top: 50%;
-  left: 45%;
+  top: 55%;
+  left: 37%;
 }
 
 .point-info.a-residence {
@@ -660,7 +660,7 @@ main h1 {
 }
 
 .hero-section {
-  margin-top: 150px;
+  margin-top: 90px;
   display: flex;
   justify-content: center;
   margin-bottom: 50px;
@@ -670,7 +670,6 @@ main h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
 }
 
 .content-details {
@@ -704,7 +703,7 @@ main h1 {
 
 .hero-section .content-details h3 {
   font-size: 20px;
-  margin-top: -30px;
+  margin-top: -50px;
   font-weight: 500;
 }
 
@@ -822,7 +821,6 @@ main h1 {
   color: white;
 }
 
-
 /* Developer image style */
 .developer-photo {
   width: 150px;
@@ -925,8 +923,8 @@ main h1 {
 /* Responsive design */
 @media (max-width: 768px) {
   .contact-container {
-      flex-direction: column;
-      align-items: center;
+    flex-direction: column;
+    align-items: center;
   }
   .form-container {
     flex-direction: column;
