@@ -188,7 +188,6 @@ a {
 }
 
 /* Dropdown Menu */
-
 .dropdown {
   position: absolute;
   top: 35px;
@@ -305,11 +304,6 @@ a {
 .forum-button {
   padding: 10px 20px;
 }
-
-/* .forum:hover {
-  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
-  transform: scale(1.1);
-} */
 
 /* Positioning the Enter VR button at the bottom-right of the page */
 .enter-vr-button-container {
@@ -828,7 +822,6 @@ main h1 {
   object-fit: cover;
   border-radius: 10px;
   border: 3px solid #fff;
-  /* background-color: white; */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -855,20 +848,20 @@ main h1 {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 20px; /* Jarak antara kolom kiri dan kanan */
+  gap: 20px; 
   flex-wrap: wrap;
   margin-top: 20px;
 }
 
-/* Bagian kiri untuk nama dan email */
+
 .form-left {
   display: flex;
   flex-direction: column;
   flex: 1;
-  max-width: 45%; /* Batasi lebar untuk kolom kiri */
+  max-width: 45%; 
 }
 
-/* Bagian kanan untuk saran */
+
 .form-right {
   display: flex;
   flex: 1;
@@ -876,7 +869,6 @@ main h1 {
   justify-content: flex-end;
 }
 
-/* Gaya untuk input teks dan textarea */
 .form-left input,
 .form-right textarea {
   padding: 5px;
@@ -901,7 +893,7 @@ main h1 {
   height: 65px;
 }
 
-/* Tombol submit di bawah form */
+/* Submit button */
 .form-container button {
   max-width: 200px;
   padding: 15px;
