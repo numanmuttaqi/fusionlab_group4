@@ -693,11 +693,16 @@ main h1 {
   padding-top: 5px;
 }
 
+.content-details p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
 .design-concept-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 100px 45px;
+  padding: 25px 45px;
 }
 
 .design-concept-section .content-details h2 {
@@ -766,7 +771,7 @@ main h1 {
 .card {
   width: 90vw;
   max-width: 1200px;
-  height: 58vh;
+  height: 58vh; /* change the size of the card in carousel */
   max-height: 800px;
   padding: 2rem;
   background-color: hsl(280deg, 40%, calc(100% - var(--abs-offset) * 50%));
