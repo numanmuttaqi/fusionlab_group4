@@ -118,8 +118,8 @@ function Home() {
               </p>
 
               <div className="content-details-image" style={{textAlign:"center"}}>
-                  <img src={oldPaketposthalle2} style={{ width: "1020px" }} />
-                  <img src={oldPaketposthalle} style={{ width: "1000px" }} />
+                  <img src={oldPaketposthalle2} style={{ width: "720px" }} />
+                  <img src={oldPaketposthalle} style={{ width: "700px" }} />
               </div>
 
               <p style={{ textAlign: "justify" }}>
@@ -169,8 +169,8 @@ function Home() {
           </div>
         </section>
 
-                {/* carrousel card concept designs */}
-                <section className="design-concept-section">
+          {/* carrousel card concept designs */}
+          <section className="design-concept-section">
           <div className="section-content">
             <div className="content-details">
               <h1>Design Evolution</h1>

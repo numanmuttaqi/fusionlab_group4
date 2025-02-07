@@ -642,7 +642,6 @@ a {
 }
 
 /* About */
-
 main {
   color: var(--text-color);
   overflow-y: scroll;
@@ -665,8 +664,9 @@ main h1 {
   font-weight: 500;
 }
 
+/* title page */
 .hero-section {
-  margin-top: 90px;
+  margin-top: 0px;
   display: flex;
   justify-content: center;
   margin-bottom: 50px;
@@ -682,15 +682,6 @@ main h1 {
   justify-content: space-between;
 }
 
-.design-concept-section {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: auto;
-}
-
 .content-details {
   text-align: center;
   background: #dad6d60e;
@@ -698,9 +689,28 @@ main h1 {
   width: 100%;
   max-width: 1300px;
   margin: 0 auto;
-  padding: 25px 40px;
+  padding: 25px 45px;
   padding-top: 5px;
 }
+
+.design-concept-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 45px;
+}
+
+.design-concept-section .content-details h2 {
+  font-size: 20px;
+  margin-bottom: 0;
+  margin-top: 0;
+  font-weight: 500;
+}
+
+/* .design-concept-section .content-details p {
+  font-size: 20px;
+  margin-top: 0px;
+} */
 
 .hero-section .content-details {
   background: none;
@@ -743,7 +753,7 @@ main h1 {
 .card-container {
   position: absolute;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   transform: 
     rotateY(calc(var(--offset) * 50deg)) 
     scaleY(calc(1 + var(--abs-offset) * -0.4))
@@ -756,7 +766,7 @@ main h1 {
 .card {
   width: 90vw;
   max-width: 1200px;
-  height: 50vh;
+  height: 58vh;
   max-height: 800px;
   padding: 2rem;
   background-color: hsl(280deg, 40%, calc(100% - var(--abs-offset) * 50%));
@@ -781,10 +791,11 @@ main h1 {
 }
 
 .card-image {
+  margin-top: 10px;
   width: 100%;
   max-width: 600px;
   height: auto;
-  max-height: 50vh;
+  max-height: 40vh;
   object-fit: contain;
   border-radius: 10px;
   position: center;
