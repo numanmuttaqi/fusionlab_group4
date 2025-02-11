@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+ikimport React, { useEffect, useRef } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
@@ -7,7 +7,7 @@ const MapboxComponent = () => {
   const mapRef = useRef();
 
   useEffect(() => {
-    mapboxgl.accessToken = 'pk.eyJ1IjoibnVtYW5tdXR0YXFpIiwiYSI6ImNtNnV6aThqZTAyamwya3M5MWY1ajFhaGoifQ.0ccwwp5fGy0b7Oug5XI8QQ' ; // add your mapbox token here
+    mapboxgl.accessToken = 'pk.eyJ1IjoibnVtYW5tdXR0YXFpIiwiYSI6ImNtNzBzejUzcjA0cnEyaXBjN2Z5c2U5NWYifQ.aQ78JT6iFuMeGUaa2xa2PA' ; // add your mapbox token here
 
     mapRef.current = new mapboxgl.Map({
       container: mapContainerRef.current,
