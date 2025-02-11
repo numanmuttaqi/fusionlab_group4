@@ -11,7 +11,7 @@ const MapboxComponent = () => {
 
     mapRef.current = new mapboxgl.Map({
       container: mapContainerRef.current,
-      style: 'mapbox://styles/mapbox/light-v11',
+      style: 'mapbox://styles/numanmuttaqi/cm6xdyvsv019z01qrczg1bb3g',
       zoom: 15,
       center: [11.523567,48.147274]
     });
