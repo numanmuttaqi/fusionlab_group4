@@ -6,7 +6,7 @@ import { Canvas } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
-import IFCModel from "../../public/IFCModel";
+// import IFCModel from "../../public/IFCModel";
 import LLM from "./LLM";
 import ourModel from "../assets/images/static-model.png";
 

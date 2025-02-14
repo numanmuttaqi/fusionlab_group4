@@ -57,6 +57,32 @@ p {
   height: 100%;
 }
 
+.ifc-viewer {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.properties-displayer {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 400px; /* Set a fixed width */
+  max-height: 90vh; /* Prevent it from covering the whole screen */
+  overflow-y: auto; /* Enable scrolling if content overflows */
+  background-color: white; /* Background color */
+  border: 1px solid #ddd; /* Optional border */
+  padding: 10px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); /* Adds a slight shadow for visibility */
+  z-index: 1000; /* Ensures it stays on top */
+}
+
 canvas {
   height: 100vh;
 }
@@ -759,8 +785,7 @@ main h1 {
   position: absolute;
   width: 100%;
   height: 100vh;
-  transform: 
-    rotateY(calc(var(--offset) * 50deg)) 
+  transform: rotateY(calc(var(--offset) * 50deg))
     scaleY(calc(1 + var(--abs-offset) * -0.4))
     translateZ(calc(var(--abs-offset) * -30rem))
     translateX(calc(var(--direction) * -5rem));
@@ -776,7 +801,7 @@ main h1 {
   padding: 2rem;
   background-color: hsl(280deg, 40%, calc(100% - var(--abs-offset) * 50%));
   border-radius: 1rem;
-  color: #9CA3AF;
+  color: #9ca3af;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -953,19 +978,17 @@ main h1 {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 20px; 
+  gap: 20px;
   flex-wrap: wrap;
   margin-top: 20px;
 }
-
 
 .form-left {
   display: flex;
   flex-direction: column;
   flex: 1;
-  max-width: 45%; 
+  max-width: 45%;
 }
-
 
 .form-right {
   display: flex;

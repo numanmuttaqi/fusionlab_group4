@@ -1,132 +1,184 @@
-/* eslint-disable react/no-unknown-property */
-import { useControls } from "leva";
-import { Canvas } from "@react-three/fiber";
-import { GizmoHelper, GizmoViewcube, OrbitControls } from "@react-three/drei";
-import { Suspense, useState, useEffect } from "react";
-import pan from "../assets/images/pan.jpg";
-import rotate from "../assets/images/rotate.jpg";
-import autorotate from "../assets/images/autorotate.jpg";
-import Forum from "./Forum";
-import IFCModel from "../../public/IFCModel";
+import * as WEBIFC from "web-ifc";
+import * as BUI from "@thatopen/ui";
+import * as OBC from "@thatopen/components";
+import * as OBF from "@thatopen/components-front";
+import * as CUI from "@thatopen/ui-obc";
 import { Link } from "react-router-dom";
+import Forum from "./Forum";
+import { useEffect, useRef } from "react";
 
-function IfcViewer() {
-  const [isPanningEnabled, setIsPanningEnabled] = useState(false);
-  const [isRotatingEnabled, setIsRotatingEnabled] = useState(false);
-  const [isAutoRotateEnabled, setIsAutoRotateEnabled] = useState(false);
-  const {
-    directionalLightIntensity,
-    ambientLightIntensity,
-    positionX,
-    positionY,
-    positionZ,
-    scaleX,
-    scaleY,
-    scaleZ,
-    backgroundColor,
-  } = useControls({
-    directionalLightIntensity: {
-      value: 1,
-      min: 0,
-      max: 4,
-      step: 0.5,
-      label: "Directional light",
-    },
-    ambientLightIntensity: {
-      value: 0.1,
-      min: 0,
-      max: 1,
-      step: 0.1,
-      label: "Ambient light",
-    },
-    positionX: { value: -3, min: -10, max: 10, step: 0.1, label: "Position X" },
-    positionY: {
-      value: -1.5,
-      min: -10,
-      max: 10,
-      step: 0.1,
-      label: "Position Y",
-    },
-    positionZ: { value: -1, min: -10, max: 10, step: 0.1, label: "Position Z" },
-    scaleX: { value: 0.03, min: 0.01, max: 0.1, step: 0.01, label: "Scale X" },
-    scaleY: { value: 0.03, min: 0.01, max: 0.1, step: 0.01, label: "Scale Y" },
-    scaleZ: { value: 0.03, min: 0.01, max: 0.1, step: 0.01, label: "Scale Z" },
-    backgroundColor: "",
-  });
+const IfcViewer = () => {
+  const containerRef = useRef(null);
+  const propertiesPanelRef = useRef(null);
+
   useEffect(() => {
-    document.querySelector("canvas").style.background = backgroundColor;
-  }, [backgroundColor]);
+    BUI.Manager.init();
+    // Initialize the scene and components
+    const components = new OBC.Components();
+    const worlds = components.get(OBC.Worlds);
+    const world = worlds.create(); // No generic type here
+
+    world.scene = new OBC.SimpleScene(components);
+    world.renderer = new OBC.SimpleRenderer(components, containerRef.current);
+    world.camera = new OBC.SimpleCamera(components);
+
+    components.init();
+
+    world.camera.controls.setLookAt(200, 100, 200, 130, 10, -10);
+    world.scene.setup();
+
+    const grids = components.get(OBC.Grids);
+    grids.create(world);
+
+    // Make background transparent
+    world.scene.three.background = null;
+
+    // Setup the IFC fragment loader
+    const fragments = components.get(OBC.FragmentsManager);
+    const fragmentIfcLoader = components.get(OBC.IfcLoader);
+
+    // Set up WASM
+    const setupWasm = async () => {
+      await fragmentIfcLoader.setup();
+
+      // Exclude certain categories
+      const excludedCats = [
+        WEBIFC.IFCTENDONANCHOR,
+        WEBIFC.IFCREINFORCINGBAR,
+        WEBIFC.IFCREINFORCINGELEMENT,
+      ];
+      for (const cat of excludedCats) {
+        fragmentIfcLoader.settings.excludedCategories.add(cat);
+      }
+
+      // Additional conversion settings
+      fragmentIfcLoader.settings.webIfc.COORDINATE_TO_ORIGIN = true;
+    };
+
+    setupWasm();
+
+    // Load IFC file
+    const loadIfc = async () => {
+      const file = await fetch("../public/ifc/models/ourModel.ifc");
+      const data = await file.arrayBuffer();
+      const buffer = new Uint8Array(data);
+      const model = await fragmentIfcLoader.load(buffer);
+      model.name = "paketposthalle";
+      world.scene.three.add(model);
+
+      const fragmentBbox = components.get(OBC.BoundingBoxer);
+      fragmentBbox.add(model);
+
+      const bbox = fragmentBbox.getMesh();
+      fragmentBbox.reset();
+
+      fragments.onFragmentsLoaded.add((model) => {
+        console.log(model);
+      });
+
+      const indexer = components.get(OBC.IfcRelationsIndexer);
+      await indexer.process(model);
+
+      const [propertiesTable, updatePropertiesTable] =
+        CUI.tables.elementProperties({
+          components,
+          fragmentIdMap: {},
+        });
+
+      propertiesTable.preserveStructureOnFilter = true;
+      // propertiesTable.indentationInText = false;
+      propertiesTable.expanded = true;
+
+      const highlighter = components.get(OBF.Highlighter);
+      highlighter.setup({ world });
+
+      highlighter.events.select.onHighlight.add((fragmentIdMap) => {
+        updatePropertiesTable({ fragmentIdMap });
+      });
+
+      const propertiesPanel = BUI.Component.create(() => {
+        const onTextInput = (e) => {
+          const input = e.target;
+          propertiesTable.queryString = input.value !== "" ? input.value : null;
+        };
+
+        const expandTable = (e) => {
+          const button = e.target;
+          propertiesTable.expanded = !propertiesTable.expanded;
+          button.label = propertiesTable.expanded ? "Collapse" : "Expand";
+        };
+
+        const copyAsTSV = async () => {
+          await navigator.clipboard.writeText(propertiesTable.tsv);
+        };
+
+        return BUI.html`
+          <bim-panel label="Properties">
+            <bim-panel-section label="Element Data">
+              <div style="display: flex; gap: 0.5rem;">
+                <bim-button @click=${expandTable} label=${
+          propertiesTable.expanded ? "Collapse" : "Expand"
+        }></bim-button> 
+                <bim-button @click=${copyAsTSV} label="Copy as TSV"></bim-button> 
+              </div> 
+              <bim-text-input @input=${onTextInput} placeholder="Search Property" debounce="250"></bim-text-input>
+              ${propertiesTable}
+
+            </bim-panel-section>
+                  <bim-panel-section collapsed label="Controls">
+         
+        <bim-button 
+          label="Fit BIM model" 
+          @click="${() => {
+            world.camera.controls.fitToSphere(bbox, true);
+          }}">  
+        </bim-button>  
+
+      </bim-panel-section>
+          </bim-panel>
+        `;
+      });
+
+      // Assign the properties panel to the ref
+      if (propertiesPanelRef.current) {
+        propertiesPanelRef.current.innerHTML = "";
+        propertiesPanelRef.current.appendChild(propertiesPanel);
+      }
+
+      highlighter.events.select.onClear.add(() => {
+        updatePropertiesTable({ fragmentIdMap: {} });
+      });
+    };
+
+    loadIfc();
+
+    // Subscribe to fragments loaded event
+    fragments.onFragmentsLoaded.add((model) => {
+      console.log(model);
+    });
+
+    // Cleanup when the component unmounts
+    return () => {
+      // Any necessary cleanup like disposing resources
+      components.dispose();
+    };
+  }, []);
 
   return (
     <div>
-      {/* Nav-tools for the IFC model */}
-      <div className="nav-tools">
-        <button
-          onClick={() => setIsPanningEnabled((prev) => !prev)}
-          className={`nav-buttons pan-button ${
-            isPanningEnabled ? "active" : ""
-          }`}
-        >
-          <img src={pan} alt="Pan Button" />
-        </button>
-        <button
-          onClick={() => setIsRotatingEnabled((prev) => !prev)}
-          className={`nav-buttons rotate-button ${
-            isRotatingEnabled ? "active" : ""
-          }`}
-        >
-          <img src={rotate} alt="Rotate Button" />
-        </button>
-        <button
-          onClick={() => setIsAutoRotateEnabled((prev) => !prev)}
-          className={`nav-buttons autorotate-button ${
-            isAutoRotateEnabled ? "active" : ""
-          }`}
-        >
-          <img src={autorotate} alt="Auto-Rotate Button" />
-        </button>
-      </div>
-
       {/* VR Button */}
       <div className="enter-vr-button-container">
         <Link to="/model-viewer/ifc/vr">
           <button className="enter-vr-button">Enter VR</button>
         </Link>
       </div>
-
-      {/* Canvas for the IFC model */}
-      <div style={{ height: "100vh" }}>
-        <Canvas camera={{ position: [1, 2, 4] }}>
-          <GizmoHelper alignment="bottom-right" margin={[140, 50]}>
-            <group position={[0, 80, 0]}>
-              <GizmoViewcube />
-            </group>
-          </GizmoHelper>
-          <directionalLight intensity={directionalLightIntensity} />
-          <ambientLight intensity={ambientLightIntensity} />
-          <OrbitControls
-            zoomToCursor="true"
-            target={[0, 0, 1]}
-            enablePan={isPanningEnabled}
-            panSpeed={1.5}
-            enableRotate={isRotatingEnabled}
-            autoRotate={isAutoRotateEnabled}
-          />
-          {/* position={[-3, -1.5, -1]} */}
-          <mesh
-            scale={[scaleX, scaleY, scaleZ]}
-            position={[positionX, positionY, positionZ]}
-          >
-            <Suspense fallback={null}>
-              <IFCModel />
-            </Suspense>
-          </mesh>
-        </Canvas>
+      <div className="ifc-viewer">
+        <div ref={containerRef} id="container" />;
+        <div className="properties-displayer" ref={propertiesPanelRef}></div>
       </div>
-
       <Forum />
     </div>
   );
-}
+};
 
 export default IfcViewer;
