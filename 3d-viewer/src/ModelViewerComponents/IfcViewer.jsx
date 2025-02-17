@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import * as WEBIFC from "web-ifc";
 import * as BUI from "@thatopen/ui";
 import * as OBC from "@thatopen/components";
@@ -6,6 +7,7 @@ import * as CUI from "@thatopen/ui-obc";
 import { Link } from "react-router-dom";
 import Forum from "./Forum";
 import { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 const IfcViewer = () => {
   const containerRef = useRef(null);
@@ -13,22 +15,41 @@ const IfcViewer = () => {
 
   useEffect(() => {
     BUI.Manager.init();
+    CUI.Manager.init();
+
     // Initialize the scene and components
     const components = new OBC.Components();
     const worlds = components.get(OBC.Worlds);
     const world = worlds.create(); // No generic type here
 
     world.scene = new OBC.SimpleScene(components);
-    world.renderer = new OBC.SimpleRenderer(components, containerRef.current);
+    world.renderer = new OBF.PostproductionRenderer(
+      components,
+      containerRef.current
+    );
     world.camera = new OBC.SimpleCamera(components);
-
-    components.init();
 
     world.camera.controls.setLookAt(200, 100, 200, 130, 10, -10);
     world.scene.setup();
 
     const grids = components.get(OBC.Grids);
-    grids.create(world);
+    const grid = grids.create(world);
+    grid.config.color.set(0xffffff);
+
+    const viewCube = document.createElement("bim-view-cube");
+    viewCube.camera = world.camera.three;
+    const existingViewCube =
+      containerRef.current.querySelector("bim-view-cube");
+    if (existingViewCube) {
+      existingViewCube.remove();
+    }
+    containerRef.current.append(viewCube);
+
+    world.camera.controls.addEventListener("update", () =>
+      viewCube.updateOrientation()
+    );
+
+    components.init();
 
     // Make background transparent
     world.scene.three.background = null;
@@ -59,7 +80,9 @@ const IfcViewer = () => {
 
     // Load IFC file
     const loadIfc = async () => {
-      const file = await fetch("../public/ifc/models/ourModel.ifc");
+      const file = await fetch(
+        "../public/ifc/models/revisedSITE_MERGED v2.ifc"
+      );
       const data = await file.arrayBuffer();
       const buffer = new Uint8Array(data);
       const model = await fragmentIfcLoader.load(buffer);
@@ -76,6 +99,8 @@ const IfcViewer = () => {
         console.log(model);
       });
 
+      // properties table
+
       const indexer = components.get(OBC.IfcRelationsIndexer);
       await indexer.process(model);
 
@@ -86,8 +111,9 @@ const IfcViewer = () => {
         });
 
       propertiesTable.preserveStructureOnFilter = true;
-      // propertiesTable.indentationInText = false;
       propertiesTable.expanded = true;
+
+      // element highlighter
 
       const highlighter = components.get(OBF.Highlighter);
       highlighter.setup({ world });
@@ -95,6 +121,11 @@ const IfcViewer = () => {
       highlighter.events.select.onHighlight.add((fragmentIdMap) => {
         updatePropertiesTable({ fragmentIdMap });
       });
+
+      const postproduction = world.renderer.postproduction;
+      postproduction.enabled = true;
+      postproduction.customEffects.excludedMeshes.push(grid.three);
+      const ao = postproduction.n8ao.configuration;
 
       const propertiesPanel = BUI.Component.create(() => {
         const onTextInput = (e) => {
@@ -113,7 +144,7 @@ const IfcViewer = () => {
         };
 
         return BUI.html`
-          <bim-panel label="Properties">
+          <bim-panel active label="Properties">
             <bim-panel-section label="Element Data">
               <div style="display: flex; gap: 0.5rem;">
                 <bim-button @click=${expandTable} label=${
@@ -124,16 +155,75 @@ const IfcViewer = () => {
               <bim-text-input @input=${onTextInput} placeholder="Search Property" debounce="250"></bim-text-input>
               ${propertiesTable}
 
-            </bim-panel-section>
+          </bim-panel-section>
                   <bim-panel-section collapsed label="Controls">
-         
-        <bim-button 
-          label="Fit BIM model" 
-          @click="${() => {
-            world.camera.controls.fitToSphere(bbox, true);
-          }}">  
-        </bim-button>  
-
+                  <bim-button 
+                    label="Fit BIM model" 
+                    @click="${() => {
+                      world.camera.controls.fitToSphere(bbox, true);
+                    }}">  
+                  </bim-button>  
+                </bim-panel-section>
+                <bim-panel-section collapsed label="Custom effects" >
+        <bim-checkbox checked label="Custom effects"
+          @change="${function (event) {
+            postproduction.setPasses({ custom: event.target.value });
+          }}">
+        </bim-checkbox>    
+        
+        <bim-checkbox checked label="Gamma Correction"
+          @change="${function (event) {
+            postproduction.customEffects.glossEnabled = event.target.value;
+          }}">
+        </bim-checkbox>   
+      
+        <bim-number-input 
+          slider step="0.01" label="Opacity" 
+          value="${postproduction.customEffects.opacity}" min="0" max="1"
+          @change="${function (event) {
+            postproduction.customEffects.opacity = event.target.value;
+          }}">
+        </bim-number-input>  
+            
+        <bim-number-input 
+          slider step="0.1" label="Tolerance" 
+          value="${postproduction.customEffects.tolerance}" min="0" max="6"
+          @change="${function (event) {
+            postproduction.customEffects.tolerance = event.target.value;
+          }}">
+        </bim-number-input> 
+                      
+        <bim-color-input label="Line color" 
+          @input="${function (event) {
+            const color = new THREE.Color(event.target.value.color);
+            postproduction.customEffects.lineColor = color.getHex();
+          }}">
+        </bim-color-input>  
+      
+        <bim-number-input 
+          slider label="Gloss exponent" step="0.1" 
+          value="${postproduction.customEffects.glossExponent}" min="0" max="5"
+          @change="${function (event) {
+            postproduction.customEffects.glossExponent = event.target.value;
+          }}">
+        </bim-number-input>    
+           
+        <bim-number-input 
+          slider label="Max gloss" step="0.05" 
+          value="${postproduction.customEffects.maxGloss}" min="-2" max="2"
+          @change="${function (event) {
+            postproduction.customEffects.maxGloss = event.target.value;
+          }}">
+        </bim-number-input>  
+                  
+        <bim-number-input 
+          slider label="Min gloss" step="0.05" 
+          value="${postproduction.customEffects.minGloss}" min="-2" max="2"
+          @change="${function (event) {
+            postproduction.customEffects.minGloss = event.target.value;
+          }}">
+        </bim-number-input> 
+        
       </bim-panel-section>
           </bim-panel>
         `;
@@ -173,7 +263,7 @@ const IfcViewer = () => {
         </Link>
       </div>
       <div className="ifc-viewer">
-        <div ref={containerRef} id="container" />;
+        <div ref={containerRef} id="container" />
         <div className="properties-displayer" ref={propertiesPanelRef}></div>
       </div>
       <Forum />

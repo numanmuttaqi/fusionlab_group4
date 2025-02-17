@@ -6,7 +6,7 @@
   --border: 1px solid #474a4d;
   --border-radius: 8px;
   --speed: 3s;
-  --bg-color-hover: hsla(251, 47%, 71%, 0.297);
+  --bg-color-hover: rgba(121, 207, 234, 0.515);
   --footer-height: 30px;
   --blur-filter: blur(2px);
 }
@@ -63,6 +63,12 @@ p {
   position: relative;
 }
 
+.citygml-viewer {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+}
+
 #container {
   width: 100%;
   height: 100%;
@@ -73,12 +79,10 @@ p {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 400px; /* Set a fixed width */
-  max-height: 90vh; /* Prevent it from covering the whole screen */
-  overflow-y: auto; /* Enable scrolling if content overflows */
-  background-color: none; /* Background color */
-  padding: 10px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); /* Adds a slight shadow for visibility */
+  width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: none;
   z-index: 1000; /* Ensures it stays on top */
 }
 
@@ -137,23 +141,6 @@ a {
   box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
 }
 
-/* .navbar {
-  position: relative;
-  height: var(--nav-size);
-  background-color: var(--bg);
-  padding: 0 1rem;
-  border-bottom: var(--border);
-}
-
-.navbar-nav {
-  max-width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: flex-start;
-  margin: 0;
-  margin-left: -20px;
-} */
-
 .nav-item {
   position: absolute;
   width: calc(var(--nav-size) * 0.8);
@@ -191,7 +178,7 @@ a {
   --button-size: calc(var(--nav-size) * 0.5);
   width: var(--button-size);
   height: var(--button-size);
-  background-color: #8b7cc1b0;
+  background-color: rgb(121, 208, 234);
   border-radius: 50%;
   padding: 5px;
   margin: 2px;
@@ -203,7 +190,7 @@ a {
 }
 
 .icon-button:hover {
-  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #1e117c;
+  box-shadow: 0 0 10px rgb(255, 255, 255), 0 0 60px rgb(209, 220, 224);
 }
 
 .icon-button svg {
@@ -275,6 +262,7 @@ a {
   align-items: center;
   width: auto;
   z-index: 9999;
+  backdrop-filter: var(--blur-filter);
 }
 
 /* Style for the menu options, changing it to flex for horizontal layout */
@@ -288,7 +276,8 @@ a {
 /* Styling individual menu options */
 .menu-option {
   background-color: transparent;
-  color: white;
+  color: black;
+  font-weight: 500;
   padding: 10px 20px;
   border: none;
   cursor: pointer;
@@ -325,6 +314,8 @@ a {
   padding: 19px 20px;
   align-items: center;
   transition: transform 0.3s ease;
+  font-weight: 500;
+  backdrop-filter: var(--blur-filter);
 }
 
 .forum-button {
@@ -357,7 +348,7 @@ a {
 }
 
 .enter-vr-button:hover {
-  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff; /* Hover shadow */
+  box-shadow: 0 0 10px rgb(255, 255, 255), 0 0 60px rgb(209, 220, 224); /* Hover shadow */
   transform: scale(1.1); /* Slight hover scaling effect */
 }
 
@@ -394,7 +385,7 @@ a {
   flex-grow: 1;
   overflow-y: auto;
   padding: 10px;
-  background: #8b7cc1b0;
+  background: var(--bg-color-hover);
   border-radius: 10px;
   color: black;
   max-height: 400px;
@@ -460,7 +451,7 @@ a {
   width: 100%;
   padding: 10px;
   border-radius: 10px;
-  background-color: #8b7cc1b0;
+  background-color: var(--bg-color-hover);
   color: white;
   border: none;
   cursor: pointer;
@@ -568,9 +559,10 @@ a {
   border: var(--border);
   padding: 0.3em 0.6em;
   font-size: 0.9em;
-  color: #fff;
+  color: black;
   opacity: 0;
   transition: opacity 0.3s ease, transform 0.3s ease;
+  backdrop-filter: var(--blur-filter);
 }
 
 .point-info.open {
@@ -586,7 +578,7 @@ a {
 
 .point-paragraph {
   font-size: 1em;
-  color: #dbdbdb;
+  color: black;
   padding: 10px;
 }
 
@@ -789,7 +781,7 @@ main h1 {
     scaleY(calc(1 + var(--abs-offset) * -0.4))
     translateZ(calc(var(--abs-offset) * -30rem))
     translateX(calc(var(--direction) * -5rem));
-  filter: blur(calc(var(--abs-offset) * 1rem));
+  backdrop-filter: var(--blur-filter);
   transition: all 0.3s ease-out;
 }
 
@@ -869,7 +861,6 @@ main h1 {
   z-index: 1;
   bottom: 50px;
   right: 2.5rem;
-  border: var(--border);
   border-radius: var(--border-radius);
   background-color: var(--bg);
   padding: 19px 20px;
@@ -882,8 +873,7 @@ main h1 {
 }
 
 .LLM:hover {
-  box-shadow: 0 0 10px hsla(248, 100%, 50%, 0.896), 0 0 60px #007bff;
-  transform: scale(1.1);
+  box-shadow: 0 0 10px rgb(255, 255, 255), 0 0 60px rgb(209, 220, 224);
 }
 
 /* Contact */
@@ -895,6 +885,7 @@ main h1 {
   height: 100vh;
   text-align: center;
   padding: 40px 20px;
+  overflow: hidden;
 }
 
 .contact-title {
@@ -940,7 +931,7 @@ main h1 {
 }
 .developer-card:hover {
   transform: scale(1.3);
-  background-color: #8b7cc1b0;
+  background-color: var(--bg-color-hover);
   border-radius: 10px;
   color: white;
 }
@@ -971,7 +962,9 @@ main h1 {
 }
 
 .right-card {
+  margin-top: 50px;
   text-align: left;
+  height: 300px;
 }
 
 .form-container {
@@ -1025,11 +1018,11 @@ main h1 {
 .form-container button {
   max-width: 200px;
   padding: 15px;
-  background-color: #8b7cc1b0;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  border: none;
+  background-color: var(--bg-color-hover);
+  color: black;
+  font-size: 16px;
+  font-weight: 600;
+  border: var(--border);
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;

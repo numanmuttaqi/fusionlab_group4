@@ -10,45 +10,53 @@ import oldPaketposthalle from "../assets/images/old_paketposthalle.png";
 import oldPaketposthalle2 from "../assets/images/old_paketposthalle_2.png";
 // image carousel
 import React, { useState } from "react";
-import {TiChevronLeftOutline, TiChevronRightOutline} from 'https://cdn.skypack.dev/react-icons@4.12.0/ti';
+import {
+  TiChevronLeftOutline,
+  TiChevronRightOutline,
+} from "https://cdn.skypack.dev/react-icons@4.12.0/ti";
 
 const images = [
   {
     src: axis,
     title: "Axis",
-    description: 
-    "Paketposthalle is highlighted as the main attraction through strategic axes, connecting the public garden and retail areas to enhance accessibility.",
+    description:
+      "Paketposthalle is highlighted as the main attraction through strategic axes, connecting the public garden and retail areas to enhance accessibility.",
   },
   {
     src: paketposthalle,
     title: "Paketposthalle",
-    description: 
-    " The design preserves the unique curved roof structure of the Paketposthalle, reflected in the tower's double-skin façade and building shape to ensure architectural coherence.",
+    description:
+      " The design preserves the unique curved roof structure of the Paketposthalle, reflected in the tower's double-skin façade and building shape to ensure architectural coherence.",
   },
   {
     src: lego,
     title: "Lego",
-    description: 
-    "Inspired by community input, the modular stacking design symbolizes unity and flexibility, aligning with collective urban aspirations.",
+    description:
+      "Inspired by community input, the modular stacking design symbolizes unity and flexibility, aligning with collective urban aspirations.",
   },
   {
     src: green,
     title: "Green",
-    description: 
-    "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+    description:
+      "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
   },
-]
+];
 
 // cards component
-const Card = ({ title, content, image}) => (
+const Card = ({ title, content, image }) => (
   <div className="card">
-    <img src={image} alt={title} className="card-image" style={{width: "400px"}}/>
+    <img
+      src={image}
+      alt={title}
+      className="card-image"
+      style={{ width: "400px" }}
+    />
     <h2>{title}</h2>
     <p>{content}</p>
-    </div>
+  </div>
 );
 // Carousel component
-const Carousel = ({children}) => {
+const Carousel = ({ children }) => {
   const [active, setActive] = useState(2);
   const count = React.Children.count(children);
 
@@ -68,8 +76,8 @@ const Carousel = ({children}) => {
             "--direction": Math.sign(active - i),
             "--abs-offset": Math.abs(active - i) / 3,
             "pointer-events": active === i ? "auto" : "none",
-            "opacity": Math.abs(active - i) >= 3 ? "0" : "1",
-            "display": Math.abs(active - i) > 3 ? "none" : "block",
+            opacity: Math.abs(active - i) >= 3 ? "0" : "1",
+            display: Math.abs(active - i) > 3 ? "none" : "block",
           }}
         >
           {child}
@@ -83,7 +91,6 @@ const Carousel = ({children}) => {
     </div>
   );
 };
-
 
 const scrollToSection = (index) => {
   const sections = document.querySelectorAll("section");
@@ -101,7 +108,9 @@ function Home() {
             <img src={ourModel} style={{ width: "800px", height: "auto" }} />
             <div className="content-details">
               <h1>FUSION LAB</h1>
-              <h2>Paketposthalle</h2>
+              <h2>
+                PostBloc <i>Verde</i>
+              </h2>
               <h3>Group 4</h3>
             </div>
           </div>
@@ -110,16 +119,18 @@ function Home() {
         <section className="paketposthalle-section">
           <div className="section-content">
             <div className="content-details">
-
               <h1>The History of Paketposthalle</h1>
               <p style={{ textAlign: "center", fontStyle: "italic" }}>
                 “(Paketposthalle) is maintained as a cultural and historical
                 monument. It is a significant architectural landmark in Munich.”
               </p>
 
-              <div className="content-details-image" style={{textAlign:"center"}}>
-                  <img src={oldPaketposthalle2} style={{ width: "720px" }} />
-                  <img src={oldPaketposthalle} style={{ width: "700px" }} />
+              <div
+                className="content-details-image"
+                style={{ textAlign: "center" }}
+              >
+                <img src={oldPaketposthalle2} style={{ width: "720px" }} />
+                <img src={oldPaketposthalle} style={{ width: "700px" }} />
               </div>
 
               <p style={{ textAlign: "justify" }}>
@@ -132,13 +143,12 @@ function Home() {
                 “Central Railway Lands” project. This project is a significant
                 urban redevelopment initiative aimed at transforming former
                 railway areas between the main railway station (Hbf) and Pasing
-                into vibrant, mixed-use neighborhoods.
-
-                Today, the <i> Paketposthalle</i> is a part of the larger
-                “Central Railway Lands” project. This project is a significant
-                urban redevelopment initiative aimed at transforming former
-                railway areas between the main railway station (Hbf) and Pasing
-                into vibrant, mixed-use neighborhoods.
+                into vibrant, mixed-use neighborhoods. Today, the{" "}
+                <i> Paketposthalle</i> is a part of the larger “Central Railway
+                Lands” project. This project is a significant urban
+                redevelopment initiative aimed at transforming former railway
+                areas between the main railway station (Hbf) and Pasing into
+                vibrant, mixed-use neighborhoods.
               </p>
             </div>
           </div>
@@ -169,8 +179,8 @@ function Home() {
           </div>
         </section>
 
-          {/* carrousel card concept designs */}
-          <section className="design-concept-section">
+        {/* carrousel card concept designs */}
+        <section className="design-concept-section">
           <div className="section-content">
             <div className="content-details">
               <h1>Design Evolution</h1>
@@ -186,15 +196,16 @@ function Home() {
                 beautifully emphasizes the spirit of unity, cooperation, and the
                 creation of something remarkable through collective effort.
               </p>
-              
+
               {/* carrousel */}
               <Carousel>
                 {images.map((image, index) => (
-                  <Card 
-                  key={index} 
-                  title={image.title} 
-                  content={image.description} 
-                  image={image.src}/>
+                  <Card
+                    key={index}
+                    title={image.title}
+                    content={image.description}
+                    image={image.src}
+                  />
                 ))}
               </Carousel>
             </div>
@@ -202,42 +213,43 @@ function Home() {
         </section>
 
         <section className="fusionlab-ourmission-combined">
-        <div className="fusion-lab-section">
-          <div className="section-content">
-            <div className="content-details">
-              <h1>What is Fusion Lab?</h1>
-              <p style={{ textAlign: "justify" }}>
-                Fusion Lab is a practical workspace where various disciplines
-                come together to tackle real-world problems in construction
-                engineering. It focuses on areas like digital innovation,
-                transformation, and utilising information systems and databases.
-                The lab combines different areas of expertise to develop
-                solutions using advanced tools and methods, helping participants
-                gain hands-on experience in solving complex challenges in the
-                construction informatics world.
-              </p>
-            </div>
-          </div>
-
-          <div className="our-mission-section">
+          <div className="fusion-lab-section">
             <div className="section-content">
               <div className="content-details">
-                <h1>Our mission</h1>
+                <h1>What is Fusion Lab?</h1>
                 <p style={{ textAlign: "justify" }}>
-                  Our mission is to transform <i> Paketposthalle</i> into a
-                  sustainable, community-driven, and innovative mixed-use space.
-                  By integrating cutting-edge technology and urban design
-                  principles, the project prioritizes ecological building
-                  practices, accessible public spaces, and smart mobility
-                  solutions. Through a dedicated web app, citizens are empowered
-                  to actively shape the development process, ensuring the project
-                  reflects collective aspirations while setting a benchmark for
-                  sustainable urban planning in Munich.
+                  Fusion Lab is a practical workspace where various disciplines
+                  come together to tackle real-world problems in construction
+                  engineering. It focuses on areas like digital innovation,
+                  transformation, and utilising information systems and
+                  databases. The lab combines different areas of expertise to
+                  develop solutions using advanced tools and methods, helping
+                  participants gain hands-on experience in solving complex
+                  challenges in the construction informatics world.
                 </p>
               </div>
             </div>
+
+            <div className="our-mission-section">
+              <div className="section-content">
+                <div className="content-details">
+                  <h1>Our mission</h1>
+                  <p style={{ textAlign: "justify" }}>
+                    Our mission is to transform <i> Paketposthalle</i> into a
+                    sustainable, community-driven, and innovative mixed-use
+                    space. By integrating cutting-edge technology and urban
+                    design principles, the project prioritizes ecological
+                    building practices, accessible public spaces, and smart
+                    mobility solutions. Through a dedicated web app, citizens
+                    are empowered to actively shape the development process,
+                    ensuring the project reflects collective aspirations while
+                    setting a benchmark for sustainable urban planning in
+                    Munich.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
         </section>
 
         <Footer />
