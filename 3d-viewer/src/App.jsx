@@ -138,7 +138,7 @@ function App() {
             Model viewer
           </DropdownItem>
           <DropdownItem to="/analysis-results" leftIcon={analysis}>
-            Analyses
+            Analysis
           </DropdownItem>
           <DropdownItem to="/contact" leftIcon={contact}>
             Contact

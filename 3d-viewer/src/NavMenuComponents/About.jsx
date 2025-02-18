@@ -129,8 +129,8 @@ function Home() {
                 className="content-details-image"
                 style={{ textAlign: "center" }}
               >
-                <img src={oldPaketposthalle2} style={{ width: "720px" }} />
-                <img src={oldPaketposthalle} style={{ width: "700px" }} />
+                <img src={oldPaketposthalle2} style={{ width: "620px" }} />
+                <img src={oldPaketposthalle} style={{ width: "600px" }} />
               </div>
 
               <p style={{ textAlign: "justify" }}>

@@ -87,6 +87,8 @@ const AnalysisResults = () => {
   return (
     <main className='analysis-results'>
    
+  
+
 
       {/* Mapbox */}
       <section className="map-section">
@@ -118,27 +120,6 @@ const AnalysisResults = () => {
         </section>
 
         <section className="oldanalysis-section">
-            <div className="analysisSite">
-              <h1>Site Analysis</h1>
-              <p style={{ textAlign: "justify" }}>
-                The citizens of Munich came together to collectively help build
-                in the site of <i> Paketposthalle</i>.
-              </p>
-              
-              {/* carrousel */}
-              <Carousel>
-                {analysisSiteImage.map((image, index) => (
-                  <Card 
-                  key={index} 
-                  title={image.title} 
-                  content={image.description} 
-                  image={image.src}/>
-                ))}
-              </Carousel>
-            </div>
-        </section>
-
-        <section className="designdecision-section">
             <div className="analysisSite">
               <h1>Site Analysis</h1>
               <p style={{ textAlign: "justify" }}>
