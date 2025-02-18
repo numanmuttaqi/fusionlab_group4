@@ -43,4 +43,3 @@ const MapboxComponent = () => {
 };
 
 export default MapboxComponent;
-

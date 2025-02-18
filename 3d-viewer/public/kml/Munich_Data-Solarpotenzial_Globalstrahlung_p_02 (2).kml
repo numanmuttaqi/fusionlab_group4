@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:ns2="http://www.google.com/kml/ext/2.2" xmlns:ns3="http://www.w3.org/2005/Atom" xmlns:ns4="urn:oasis:names:tc:ciq:xsdschema:xAL:2.0">
+    <Document>
+        <LookAt>
+            <longitude>11.548208253180874</longitude>
+            <latitude>48.15800664199448</latitude>
+            <altitude>48163.672328790766</altitude>
+            <heading>0.0</heading>
+            <tilt>0.0</tilt>
+            <range>38918.77350672502</range>
+            <altitudeMode>clampToGround</altitudeMode>
+        </LookAt>
+        <Folder>
+            <name>Munich_Data:Solarpotenzial_Globalstrahlung_p_02</name>
+            <LookAt>
+                <longitude>-80.00000000030826</longitude>
+                <latitude>-1.0302301234332845E-9</latitude>
+                <altitude>1.3919861234543996E7</altitude>
+                <heading>0.0</heading>
+                <tilt>0.0</tilt>
+                <range>1.1247977997483835E7</range>
+                <altitudeMode>clampToGround</altitudeMode>
+            </LookAt>
+            <GroundOverlay>
+                <name>Munich_Data:Solarpotenzial_Globalstrahlung_p_02</name>
+                <drawOrder>0</drawOrder>
+                <Icon>
+                    <href>http://localhost:8080/geoserver/Munich_Data/wms?service=wms&amp;request=GetMap&amp;version=1.1.1&amp;format=image%2Fpng&amp;layers=Munich_Data%3ASolarpotenzial_Globalstrahlung_p_02&amp;styles=Default%20Styler&amp;height=588&amp;width=768&amp;transparent=true&amp;bbox=11.342018810954064%2C48.04998974206056%2C11.755266266901868%2C48.265653234142526&amp;srs=EPSG%3A4326</href>
+                    <refreshInterval>0.0</refreshInterval>
+                    <viewRefreshMode>never</viewRefreshMode>
+                    <viewRefreshTime>0.0</viewRefreshTime>
+                    <viewBoundScale>0.75</viewBoundScale>
+                </Icon>
+                <altitude>0.0</altitude>
+                <LatLonBox>
+                    <north>48.265653234142526</north>
+                    <south>48.04998974206056</south>
+                    <east>11.755266266901868</east>
+                    <west>11.342018810954064</west>
+                    <rotation>0.0</rotation>
+                </LatLonBox>
+            </GroundOverlay>
+        </Folder>
+    </Document>
+</kml>

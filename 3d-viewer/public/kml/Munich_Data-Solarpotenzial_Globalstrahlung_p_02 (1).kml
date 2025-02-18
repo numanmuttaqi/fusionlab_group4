@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:ns2="http://www.google.com/kml/ext/2.2" xmlns:ns3="http://www.w3.org/2005/Atom" xmlns:ns4="urn:oasis:names:tc:ciq:xsdschema:xAL:2.0">
+    <Document>
+        <LookAt>
+            <longitude>11.5482082531813</longitude>
+            <latitude>48.15800660179097</latitude>
+            <altitude>48163.672360733995</altitude>
+            <heading>0.0</heading>
+            <tilt>0.0</tilt>
+            <range>38918.77353253683</range>
+            <altitudeMode>clampToGround</altitudeMode>
+        </LookAt>
+        <NetworkLink>
+            <name>Globalstrahlung Dächer (2018)</name>
+            <visibility>1</visibility>
+            <open>1</open>
+            <LookAt>
+                <longitude>11.548208253180874</longitude>
+                <latitude>48.15800664199448</latitude>
+                <altitude>48163.672328790766</altitude>
+                <heading>0.0</heading>
+                <tilt>0.0</tilt>
+                <range>38918.77350672502</range>
+                <altitudeMode>clampToGround</altitudeMode>
+            </LookAt>
+            <Url>
+                <href>http://localhost:8080/geoserver/Munich_Data/wms?service=wms&amp;request=GetMap&amp;version=1.1.1&amp;format=application/vnd.google-earth.kml+xml&amp;layers=Munich_Data:Solarpotenzial_Globalstrahlung_p_02&amp;styles=&amp;height=588&amp;width=768&amp;transparent=false&amp;srs=EPSG:4326</href>
+                <refreshInterval>0.0</refreshInterval>
+                <viewRefreshMode>onStop</viewRefreshMode>
+                <viewRefreshTime>1.0</viewRefreshTime>
+                <viewBoundScale>1.0</viewBoundScale>
+            </Url>
+        </NetworkLink>
+    </Document>
+</kml>
