@@ -87,9 +87,6 @@ const AnalysisResults = () => {
   return (
     <main className='analysis-results'>
    
-  
-
-
       {/* Mapbox */}
       <section className="map-section">
         <h1>Analysis Result</h1>
