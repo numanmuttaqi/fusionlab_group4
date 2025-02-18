@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Joyride from "react-joyride";
 import NavItem from "./NavBarComponents/NavItem";
 import About from "./NavMenuComponents/About";
-import AnalysisResults from "./NavMenuComponents/AnalysisResults";
+import AnalysisResults from "./NavMenuComponents/AnalysisResults_draft"; //workingonthisnow
 import Contact from "./NavMenuComponents/Contact";
 import ModelViewer from "./ModelViewerComponents/ModelViewer";
 import IfcViewer from "./ModelViewerComponents/IfcViewer";

@@ -83,7 +83,9 @@ const Carousel = ({children}) => {
     );
   };
 
+  // Main component
 const AnalysisResults = () => {
+
   return (
     <main className='analysis-results'>
    
