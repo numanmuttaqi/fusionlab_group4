@@ -11,7 +11,7 @@ import IfcViewer from "./ModelViewerComponents/IfcViewer";
 import PointCloudViewer from "./ModelViewerComponents/PointCloudViewer";
 import CityGMLViewer from "./ModelViewerComponents/CityGMLViewer";
 import DropdownItem from "./NavMenuComponents/DropdownItem";
-import hamburger from "../src/assets/images/hamburger-icon.jpg";
+import hamburger from "../src/assets/images/hamburger-icon-blue.jpg";
 import about from "../src/assets/images/about.png";
 import modelViewer from "../src/assets/images/model-viewer.png";
 import analysis from "../src/assets/images/analysis-results.png";
