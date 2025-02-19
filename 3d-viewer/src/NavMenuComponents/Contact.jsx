@@ -8,27 +8,27 @@ function Contact() {
     {
       name: "Moataz",
       role: "Structural Engineer",
-      img: "src/assets/images/contact/Moataz.png",
+      img: "src/assets/images/Moataz.png",
     },
     {
       name: "Gloria",
       role: "Civil Engineer",
-      img: "src/assets/images/contact/Gloria.png",
+      img: "src/assets/images/Gloria.png",
     },
     {
       name: "Chloe",
       role: "Structural Engineer",
-      img: "src/assets/images/contact/Chloe.png",
+      img: "src/assets/images/Chloe.png",
     },
     {
       name: "Abhishek",
       role: "Architect",
-      img: "src/assets/images/contact/Abhi.png",
+      img: "src/assets/images/Abhi.png",
     },
     {
       name: "Numan",
       role: "Architect",
-      img: "src/assets/images/contact/Man.png",
+      img: "src/assets/images/Man.png",
     },
   ];
 
