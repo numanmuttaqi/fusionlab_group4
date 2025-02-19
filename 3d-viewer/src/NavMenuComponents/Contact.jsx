@@ -1,34 +1,38 @@
 import Footer from "./Footer";
-import React from "react";
 import { useState } from "react";
 import "../App.css";
+import Moataz from "../assets/images/Moataz.png";
+import Gloria from "../assets/images/Gloria.png";
+import Chloe from "../assets/images/Chloe.png";
+import Abhi from "../assets/images/Abhi.png";
+import Man from "../assets/images/Man.png";
 
 function Contact() {
   const developers = [
     {
       name: "Moataz",
       role: "Structural Engineer",
-      img: "./assets/Moataz.png",
+      img: Moataz,
     },
     {
       name: "Gloria",
       role: "Civil Engineer",
-      img: "./assets/Gloria.png",
+      img: Gloria,
     },
     {
       name: "Chloe",
       role: "Structural Engineer",
-      img: "./assets/Chloe.png",
+      img: Chloe,
     },
     {
       name: "Abhishek",
       role: "Architect",
-      img: "./assets/Abhi.png",
+      img: Abhi,
     },
     {
       name: "Numan",
       role: "Architect",
-      img: "./assets/Man.png",
+      img: Man,
     },
   ];
 
