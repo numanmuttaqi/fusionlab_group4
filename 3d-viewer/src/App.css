@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap");
 
 :root {
   --bg: #f6f5f5e9;
@@ -27,7 +27,8 @@ body {
   width: 100%;
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif, "Montserrat";
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif,
+    "Montserrat";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
@@ -292,6 +293,7 @@ a {
   display: inline-block;
   font-family: inherit;
   font-size: 1rem;
+  min-width: 100px;
 }
 
 /* Hover effect: change background color and scale the button slightly */
@@ -861,28 +863,6 @@ main h1 {
   transform: translate(-50%);
 }
 
-/* LLM */
-
-.LLM {
-  position: absolute;
-  z-index: 1;
-  bottom: 50px;
-  right: 2.5rem;
-  border-radius: var(--border-radius);
-  background-color: var(--bg);
-  padding: 19px 20px;
-  align-items: center;
-  transition: transform 0.3s ease;
-}
-
-.LLM-button {
-  padding: 10px 20px;
-}
-
-.LLM:hover {
-  box-shadow: 0 0 10px rgb(255, 255, 255), 0 0 60px rgb(209, 220, 224);
-}
-
 /* Contact */
 .contact-wrapper {
   display: flex;
@@ -1113,7 +1093,8 @@ main h1 {
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.analysisSite h2, p {
+.analysisSite h2,
+p {
   margin-top: 0px;
 }
 .analysisSite p {
@@ -1145,7 +1126,7 @@ main h1 {
 }
 
 .menu-option:hover {
-  background-color:   rgb(133, 226, 255);
+  background-color: rgb(133, 226, 255);
   /* color: rgb(255, 255, 255); */
 }
 
@@ -1257,4 +1238,9 @@ main h1 {
 
 .close-button:hover {
   background-color: rgb(8, 75, 146);
+}
+
+bim-view-cube {
+  position: absolute;
+  right: 100px;
 }
