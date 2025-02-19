@@ -80,9 +80,7 @@ const IfcViewer = () => {
 
     // Load IFC file
     const loadIfc = async () => {
-      const file = await fetch(
-        "../public/ifc/models/revisedSITE_MERGED v2.ifc"
-      );
+      const file = await fetch("../public/ifc/models/ourModel.ifc");
       const data = await file.arrayBuffer();
       const buffer = new Uint8Array(data);
       const model = await fragmentIfcLoader.load(buffer);
