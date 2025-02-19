@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import Forum from "./Forum";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import VR from "../assets/images/VR.png";
 
 const IfcViewer = () => {
   const containerRef = useRef(null);
@@ -34,7 +35,7 @@ const IfcViewer = () => {
 
     const grids = components.get(OBC.Grids);
     const grid = grids.create(world);
-    grid.config.color.set(0xffffff);
+    grid.config.color.set(0x444444);
 
     const viewCube = document.createElement("bim-view-cube");
     viewCube.camera = world.camera.three;
@@ -257,7 +258,9 @@ const IfcViewer = () => {
       {/* VR Button */}
       <div className="enter-vr-button-container">
         <Link to="/model-viewer/ifc/vr">
-          <button className="enter-vr-button">Enter VR</button>
+          <button className="enter-vr-button">
+            <img src={VR} style={{ height: "50px", width: "50px" }}></img>
+          </button>
         </Link>
       </div>
       <div className="ifc-viewer">
