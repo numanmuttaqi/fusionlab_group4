@@ -107,11 +107,11 @@ function Home() {
           <div className="section-content">
             <img src={ourModel} style={{ width: "800px", height: "auto" }} />
             <div className="content-details">
-              <h1>FUSION LAB</h1>
+              {/* <h1>FUSION LAB</h1> */}
               <h2>
                 PostBloc <i>Verde</i>
               </h2>
-              <h3>Group 4</h3>
+              {/* <h3>Group 4</h3> */}
             </div>
           </div>
         </section>
