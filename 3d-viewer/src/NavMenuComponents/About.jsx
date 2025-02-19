@@ -6,11 +6,10 @@ import paketposthalle from "../assets/images/2_Paketposthalle.png";
 import lego from "../assets/images/3_Lego.png";
 import green from "../assets/images/4_Green.png";
 import highrise from "../assets/images/high_rise_in_munich.png";
-import oldPaketposthalle from "../assets/images/old_paketposthalle.png";
 import oldPaketposthalle2 from "../assets/images/old_paketposthalle_2.png";
 import itbepicture from "../assets/images/itbe.png";
 import history from "../assets/images/history.jpg";
-import high_rise from  "../assets/images/high_rise.jpg";
+import high_rise from "../assets/images/high_rise.jpg";
 
 // image carousel
 import React, { useState } from "react";
@@ -58,12 +57,32 @@ const popupContent = {
     and groups work together toward a common goal. This design beautifully emphasizes the spirit of unity, cooperation, and the
     creation of something remarkable through collective effort.
     </p>`,
-    carousel: true, 
+    carousel: true,
     carouselItems: [
-      { src: axis, title: "Axis", description: "Strategic axes connecting the public garden and retail areas to enhance accessibility." },
-      { src: paketposthalle, title: "Paketposthalle", description: "The design preserves the unique curved roof structure, ensuring architectural coherence." },
-      { src: lego, title: "Lego", description: "The modular stacking design symbolizes unity and flexibility, aligning with urban aspirations." },
-      { src: green, title: "Green", description: "Sustainability is a core principle, incorporating green spaces and solar panels for an eco-friendly environment." },
+      {
+        src: axis,
+        title: "Axis",
+        description:
+          "Strategic axes connecting the public garden and retail areas to enhance accessibility.",
+      },
+      {
+        src: paketposthalle,
+        title: "Paketposthalle",
+        description:
+          "The design preserves the unique curved roof structure, ensuring architectural coherence.",
+      },
+      {
+        src: lego,
+        title: "Lego",
+        description:
+          "The modular stacking design symbolizes unity and flexibility, aligning with urban aspirations.",
+      },
+      {
+        src: green,
+        title: "Green",
+        description:
+          "Sustainability is a core principle, incorporating green spaces and solar panels for an eco-friendly environment.",
+      },
     ],
   },
   "Fusion Lab": {
@@ -81,26 +100,35 @@ const popupContent = {
 };
 
 const bentoButtons = [
-  { title: "History of Paketposthalle", image: history }, 
-  { title: "Munich Highrise", image: high_rise }, 
-  { title: "Design Evolution", image: ourModel }, 
-  { title: "Fusion Lab", image: itbepicture }, 
+  { title: "History of Paketposthalle", image: history },
+  { title: "Munich Highrise", image: high_rise },
+  { title: "Design Evolution", image: ourModel },
+  { title: "Fusion Lab", image: itbepicture },
 ];
 
 // Popup Component
-const Popup = ({ isOpen, onClose, title, content, image, carousel, carouselItems }) => {
+const Popup = ({
+  isOpen,
+  onClose,
+  title,
+  content,
+  image,
+  carousel,
+  carouselItems,
+}) => {
   if (!isOpen) return null;
 
   return (
     <div className="popup-overlay">
       <div className="about-popup-card">
         {/* Gambar utama jika ada */}
-        {image && 
-        <img src={image} 
-        alt={title} 
-        style={{ width: "100%", 
-                maxHeight: "400px", 
-                objectFit: "cover" }} />}
+        {image && (
+          <img
+            src={image}
+            alt={title}
+            style={{ width: "100%", maxHeight: "400px", objectFit: "cover" }}
+          />
+        )}
 
         {/* title */}
         <h2 style={{ textAlign: "center", marginTop: "15px" }}>{title}</h2>
@@ -112,7 +140,9 @@ const Popup = ({ isOpen, onClose, title, content, image, carousel, carouselItems
         {carousel && <PopupCarousel items={carouselItems} />}
 
         {/* close button */}
-        <button className="close-button" onClick={onClose}>Close</button>
+        <button className="close-button" onClick={onClose}>
+          Close
+        </button>
       </div>
     </div>
   );
@@ -121,7 +151,12 @@ const Popup = ({ isOpen, onClose, title, content, image, carousel, carouselItems
 // Card Component
 const Card = ({ title, content, image }) => (
   <div className="card">
-    <img src={image} alt={title} className="card-image" style={{ width: "400px" }} />
+    <img
+      src={image}
+      alt={title}
+      className="card-image"
+      style={{ width: "400px" }}
+    />
     <h2>{title}</h2>
     <p>{content}</p>
   </div>
@@ -184,8 +219,14 @@ const PopupCarousel = ({ items }) => {
         </button>
       )}
       <div className="popup-carousel-content">
-        <img src={items[active].src} alt={items[active].title} className="popup-card-image" />
-        <h3 style={{ textAlign: "center", marginTop: "10px" }}>{items[active].title}</h3>
+        <img
+          src={items[active].src}
+          alt={items[active].title}
+          className="popup-card-image"
+        />
+        <h3 style={{ textAlign: "center", marginTop: "10px" }}>
+          {items[active].title}
+        </h3>
         <p style={{ textAlign: "justify" }}>{items[active].description}</p>
       </div>
       {active < items.length - 1 && (
@@ -204,7 +245,7 @@ const About = () => {
     content: "",
     image: "",
     carousel: false,
-    carouselItems: [], 
+    carouselItems: [],
   });
 
   const openPopup = (key) => {
@@ -214,12 +255,19 @@ const About = () => {
       content: popupContent[key].content,
       image: popupContent[key].image,
       carousel: popupContent[key].carousel || false,
-      carouselItems: popupContent[key].carouselItems || [], 
+      carouselItems: popupContent[key].carouselItems || [],
     });
   };
 
   const closePopup = () => {
-    setPopup({ isOpen: false, title: "", content: "", image: "", carousel: false, carouselItems: [] });
+    setPopup({
+      isOpen: false,
+      title: "",
+      content: "",
+      image: "",
+      carousel: false,
+      carouselItems: [],
+    });
   };
 
   return (
@@ -229,26 +277,27 @@ const About = () => {
         <section className="hero-section">
           <div className="hero-content">
             <div className="hero-text">
-              <h1>PostBloc <i>Verde</i></h1>
+              <h1>
+                PostBloc <i>Verde</i>
+              </h1>
             </div>
             <div className="hero-image-container">
               <img src={ourModel} alt="Hero Model" className="hero-image" />
             </div>
             <div className="hero-mission">
-                  <h1>Our mission</h1>
-                  <p style={{ textAlign: "justify" }}>
-                    To transform <i> Paketposthalle</i> into a
-                    sustainable, community-driven, and innovative mixed-use
-                    space. By integrating cutting-edge technology and urban
-                    design principles, the project prioritizes ecological
-                    building practices, accessible public spaces, and smart
-                    mobility solutions. Through a dedicated web app, citizens
-                    are empowered to actively shape the development process,
-                    ensuring the project reflects collective aspirations while
-                    setting a benchmark for sustainable urban planning in
-                    Munich.
-                  </p>
-          </div>
+              <h1>Our mission</h1>
+              <p style={{ textAlign: "justify" }}>
+                To transform <i> Paketposthalle</i> into a sustainable,
+                community-driven, and innovative mixed-use space. By integrating
+                cutting-edge technology and urban design principles, the project
+                prioritizes ecological building practices, accessible public
+                spaces, and smart mobility solutions. Through a dedicated web
+                app, citizens are empowered to actively shape the development
+                process, ensuring the project reflects collective aspirations
+                while setting a benchmark for sustainable urban planning in
+                Munich.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -271,17 +320,16 @@ const About = () => {
             ))}
           </div>
         </section>
-        
 
         {/* Pop-up Component */}
-        <Popup 
-          isOpen={popup.isOpen} 
-          onClose={closePopup} 
-          title={popup.title} 
-          content={popup.content} 
-          image={popup.image} 
-          carousel={popup.carousel} 
-          carouselItems={popup.carouselItems} 
+        <Popup
+          isOpen={popup.isOpen}
+          onClose={closePopup}
+          title={popup.title}
+          content={popup.content}
+          image={popup.image}
+          carousel={popup.carousel}
+          carouselItems={popup.carouselItems}
         />
 
         <Footer />
