@@ -8,7 +8,7 @@ function Forum() {
   const [newComments, setNewComments] = useState({});
   const [globalLikes, setGlobalLikes] = useState(0);
 
-  // Fetch posts from backend
+  // ✅ Fetch posts from backend
   useEffect(() => {
     const fetchPosts = async () => {
       try {
@@ -18,10 +18,25 @@ function Forum() {
         console.error("Error fetching posts:", error);
       }
     };
+
     fetchPosts();
   }, []);
 
-  // Function to handle new post submission
+  // ✅ Fetch global likes when the forum loads
+  useEffect(() => {
+    const fetchGlobalLikes = async () => {
+      try {
+        const response = await axios.get("http://localhost:5001/global-likes");
+        setGlobalLikes(response.data.likes);
+      } catch (error) {
+        console.error("Error fetching global likes:", error);
+      }
+    };
+
+    fetchGlobalLikes();
+  }, []);
+
+  // ✅ Handle new post submission
   const handlePost = async () => {
     if (newPost.trim() !== "") {
       try {
@@ -36,12 +51,12 @@ function Forum() {
     }
   };
 
-  // Function to handle likes
+  // ✅ Handle liking a post
   const handleLike = async (index) => {
     const postId = posts[index]._id;
     try {
       const response = await axios.post(
-        "http://localhost:5001/posts/${postId}/like"
+        `http://localhost:5001/posts/${postId}/like`
       );
       const updatedPosts = [...posts];
       updatedPosts[index] = response.data;
@@ -51,13 +66,13 @@ function Forum() {
     }
   };
 
-  // Function to handle comment submission
+  // ✅ Handle adding a comment to a post
   const handleComment = async (index) => {
     if (newComments[index]?.trim()) {
       const postId = posts[index]._id;
       try {
         const response = await axios.post(
-          "http://localhost:5001/posts/${postId}/comments",
+          `http://localhost:5001/posts/${postId}/comments`,
           { comment: newComments[index] }
         );
         const updatedPosts = [...posts];
@@ -70,11 +85,14 @@ function Forum() {
     }
   };
 
-  // Function to handle global like (stored in local state)
-  const handleGlobalLike = () => {
-    const updatedLikes = globalLikes + 1;
-    setGlobalLikes(updatedLikes);
-    localStorage.setItem("globalLikes", updatedLikes);
+  // ✅ Handle global like (stored in MongoDB)
+  const handleGlobalLike = async () => {
+    try {
+      const response = await axios.post("http://localhost:5001/global-likes");
+      setGlobalLikes(response.data.likes); // Update state with new count from backend
+    } catch (error) {
+      console.error("Error updating global likes:", error);
+    }
   };
 
   return (
@@ -94,7 +112,7 @@ function Forum() {
         <div className="forum-popup">
           <h2>Citizen Forum</h2>
 
-          {/* Global Like and Comment Count */}
+          {/* ✅ Global Like and Comment Count */}
           <div className="forum-stats">
             <div
               className="stat-item"
@@ -108,7 +126,7 @@ function Forum() {
             </div>
           </div>
 
-          {/* Posts Section */}
+          {/* ✅ Posts Section */}
           <div className="forum-content">
             <div className="forum-posts">
               {posts.map((post, index) => (
@@ -151,7 +169,7 @@ function Forum() {
             </div>
           </div>
 
-          {/* Form for New Post */}
+          {/* ✅ Form for New Post */}
           <div className="new-post">
             <textarea
               value={newPost}
