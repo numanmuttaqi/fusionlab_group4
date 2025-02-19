@@ -36,7 +36,12 @@ const MapboxComponent = () => {
       );
     });
 
-    return () => mapRef.current.remove();
+    return () => {
+        if (mapRef.current) {
+          mapRef.current.remove();
+          mapRef.current = null;
+        }
+    };
   }, []);
 
   return <div ref={mapContainerRef} className='mapbox-container'></div>;

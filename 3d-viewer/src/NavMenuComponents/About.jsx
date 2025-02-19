@@ -105,7 +105,7 @@ function Home() {
       <main>
         <section className="hero-section">
           <div className="section-content">
-            <img src={ourModel} style={{ width: "800px", height: "auto" }} />
+            <img src={ourModel} style={{ width: "750px", height: "auto" }} />
             <div className="content-details">
               {/* <h1>FUSION LAB</h1> */}
               <h2>

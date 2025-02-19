@@ -85,10 +85,8 @@ const AnalysisResults = () => {
     <main className="analysis-results">
       {/* Mapbox */}
       <section className="map-section">
-        <h1>Analysis Result</h1>
-        <div className="mapbox-container">
+        {/* <h1>Analysis Result</h1> */}
           <Mapbox />
-        </div>
       </section>
 
       {/* Buttons for Analysis (FIXED VARIABLE NAME) */}
