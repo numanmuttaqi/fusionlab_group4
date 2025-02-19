@@ -8,6 +8,7 @@ import green from "../assets/images/4_Green.png";
 import highrise from "../assets/images/high_rise_in_munich.png";
 import oldPaketposthalle from "../assets/images/old_paketposthalle.png";
 import oldPaketposthalle2 from "../assets/images/old_paketposthalle_2.png";
+import itbepicture from "../assets/images/itbe.png";
 // image carousel
 import React, { useState } from "react";
 import {
@@ -57,7 +58,7 @@ const popupContent = {
   },
   "Fusion Lab": {
     title: "What is Fusion Lab?",
-    image: green,
+    image: itbepicture,
     content: `
       <p style="text-align: justify;">
         Fusion Lab is a practical workspace where various disciplines come together to tackle real-world problems in construction 
