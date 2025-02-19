@@ -2,8 +2,6 @@
 /* eslint-disable react/no-unknown-property */
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useState, Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
 import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
 // import IFCModel from "../../public/IFCModel";
@@ -37,17 +35,6 @@ function ModelViewer() {
               height: "auto",
             }}
           ></img>
-          {/* <Canvas camera={{ position: [1, 2, 4] }}>
-            <directionalLight intensity={1} position={[5, 10, 7]} />
-            <ambientLight intensity={0.1} />
-            <Suspense fallback={<div>Loading Model...</div>}>
-              <mesh scale={0.03} position={[-3, -1, -2]}>
-                <IFCModel />
-                <meshStandardMaterial color="blue" />
-              </mesh>
-            </Suspense>
-            <Environment preset="city" />
-          </Canvas> */}
           <LLM />
         </div>
       )}
@@ -61,17 +48,17 @@ function ModelViewer() {
         <div className={`menu-options ${menuOpen ? "show" : ""}`}>
           <Link to="ifc">
             <button className="menu-option menu-option-ifc">
-              Paketposthalle
+              PostBloc Verde
             </button>
           </Link>
           <Link to="citygml">
             <button className="menu-option menu-option-citygml">
-              City model
+              City of Munich
             </button>
           </Link>
           <Link to="point-cloud">
             <button className="menu-option menu-option-point-cloud">
-              Point cloud
+              Paketposthalle Point Cloud
             </button>
           </Link>
         </div>
