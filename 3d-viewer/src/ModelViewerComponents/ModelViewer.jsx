@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/no-unknown-property */
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { useState, Suspense } from "react";
+import { useState } from "react";
 import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
 import LLM from "./LLM";
@@ -10,7 +10,6 @@ import ourModel from "../assets/images/static-model.png";
 function ModelViewer() {
   const [menuOpen, setMenuOpen] = useState(false); // State for toggling the menu
   const location = useLocation();
-
   const showCanvas = location.pathname === "/model-viewer"; // Show canvas on `/model-viewer`
 
   return (
@@ -30,6 +29,7 @@ function ModelViewer() {
             <InfoPoint />
             <img
               src={ourModel}
+              alt="Model"
               style={{
                 width: "700px",
                 height: "auto",
