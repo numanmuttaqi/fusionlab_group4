@@ -26,6 +26,7 @@ body {
   min-height: 100vh;
   width: 100%;
   margin: 0;
+  padding: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif, "Montserrat";
   -webkit-font-smoothing: antialiased;
@@ -689,18 +690,157 @@ main h1 {
 
 /* title page */
 .hero-section {
-  margin-top: 0px;
+  position: relative;
   display: flex;
-  justify-content: center;
-  margin-bottom: 50px;
-  scroll-snap-align: start;
-  height: 100vh;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
+  height: 100vh;
   padding: 20px;
 }
 
-.hero-section .section-content {
+.hero-content {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+}
+
+.hero-text {
+  position: absolute;
+  top: -120px;
+  right: -80px; /* Pindahkan ke kanan atas sejajar dengan navigasi */
+  text-align: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.hero-text h1 {
+  color:  rgb(133, 226, 255);
+  font-size: 100px;
+  font-weight: 500;
+  padding: 10px;
+}
+.hero-text :hover {
+  /* color:  rgb(43, 145, 255); */
+  color: white;
+}
+
+.hero-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90vw;
+  max-width: 1500px;
+  height: 120vh;
+  margin-top: 40px; /* Pindahkan ke bawah */
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  max-height: 90vh;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+}
+
+.hero-mission {
+  margin-top: -100px;
+  margin-left: -70px;
+  padding-right: 400px;
+}
+.hero-mission h1{
+  color: white;
+  font-size: 60px;
+  margin: 0px;
+}
+.hero-mission p {
+  color: white;
+}
+
+/* buttons below */
+.bento-grid {
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 20px; 
+  margin-top: 200px;
+}
+
+.bento-box {
+  width: 320px; 
+  height: 500px;
+  border-radius: 15px; 
+  overflow: hidden; 
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: rgb(255, 255, 255);
+  font-family: 'playfair display', serif;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  gap: 10px;
+  border: none;
+}
+
+/* Color Overlay */
+.bento-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background-color: rgba(133, 226, 255, 0.8); Warna overlay hitam dengan opacity 50% */
+  z-index: 1; /* Pastikan overlay di atas gambar latar belakang */
+  transition: background-color 0.3s ease-in-out; /* Animasi perubahan warna */
+}
+
+.bento-box:hover::before {
+  background-color: rgba(133, 226, 255, 0.8); /* Ubah opacity saat hover */
+}
+
+/* Teks di atas overlay */
+.bento-box span {
+  position: absolute;
+  bottom: 10px;
+  z-index: 2; /* Pastikan teks di atas overlay */
+}
+
+.about-popup-card h2 {
+  font-size: 40px;
+  margin-bottom: 0px;
+  width: 100%;
+  margin-left: 0px;
+}
+.about-popup-card p {
+  text-align: left;
+  margin-left: 60px;
+  margin-right: 60px;
+  margin-bottom: 20px;
+  margin-top: 0px;
+}
+
+/* Pop-up Card */
+.about-popup-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90vw;
+  height: 80vh;
+  max-width: 1000px;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
 }
@@ -717,58 +857,10 @@ main h1 {
   transform: scale(0.8); /* Scale down the content inside the transparent card*/
 }
 
+
 .content-details p {
   font-size: 16px;
   margin-top: 5px;
-}
-
-.design-concept-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px 45px;
-}
-
-.design-concept-section .content-details h1 {
-  margin-bottom: 20px;
-  margin-top: 20px;
-}
-
-.design-concept-section .content-details h2 {
-  font-size: 20px;
-  margin-bottom: 0;
-  margin-top: 0;
-  font-weight: 500;
-}
-
-.hero-section .content-details {
-  background: none;
-  width: 100%;
-  text-align: end;
-}
-
-.hero-section .content-details h1 {
-  font-size: 40px;
-  margin-bottom: 0;
-  font-weight: 500;
-  padding: 10px;
-}
-
-.hero-section .content-details h2 {
-  font-size: 70px;
-  margin-top: 0px;
-  font-weight: 500;
-}
-
-.hero-section .content-details h3 {
-  font-size: 20px;
-  margin-top: -50px;
-  font-weight: 500;
-}
-
-.fusion-lab-section,
-.our-mission-section {
-  padding-top: 50px; /* Instead of margin-top */
 }
 
 .carousel {
@@ -1156,7 +1248,8 @@ main h1 {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
   display: flex;
   justify-content: center;
   align-items: center;

@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unescaped-entities */
 import Footer from "./Footer";
-import ourModel from "../assets/images/static-model.png";
+import ourModel from "../assets/images/static-model2.png";
 import axis from "../assets/images/1_Axis.png";
 import paketposthalle from "../assets/images/2_Paketposthalle.png";
 import lego from "../assets/images/3_Lego.png";
@@ -15,47 +15,108 @@ import {
   TiChevronRightOutline,
 } from "https://cdn.skypack.dev/react-icons@4.12.0/ti";
 
-const images = [
-  {
-    src: axis,
-    title: "Axis",
-    description:
-      "Paketposthalle is highlighted as the main attraction through strategic axes, connecting the public garden and retail areas to enhance accessibility.",
+const popupContent = {
+  "History of Paketposthalle": {
+    title: "The History of Paketposthalle",
+    image: oldPaketposthalle2, // Tambahkan key "image" untuk memudahkan render
+    content: `
+      <p style="text-align: center; font-style: italic;">
+        “(Paketposthalle) is maintained as a cultural and historical monument. It is a significant architectural landmark in Munich.”
+      </p>
+      <p style="text-align: justify;">
+        <i> Paketposthalle</i> is situated within Munich’s growth corridor between the major stations Hauptbahnhof and Pasing. 
+        It is a significant architectural landmark, constructed between 1965 and 1969. Initially a logistics hub for rail-bound postal operations. 
+        Its shift to trucks led to the repurposing of the site. Today, the Paketposthalle is a part of the larger “Central Railway Lands” project. 
+        This project is a significant urban redevelopment initiative aimed at transforming former railway areas between the main railway station (Hbf) 
+        and Pasing into vibrant, mixed-use neighborhoods.
+      </p>
+    `,
   },
-  {
-    src: paketposthalle,
-    title: "Paketposthalle",
-    description:
-      " The design preserves the unique curved roof structure of the Paketposthalle, reflected in the tower's double-skin façade and building shape to ensure architectural coherence.",
+  "Munich Highrise": {
+    title: "Munich and Highrise",
+    image: highrise,
+    content: `
+      <p style="text-align: justify;">
+        Munich, known for its historic skyline and landmarks like the <i>Frauenkirche</i>, has long upheld a 100-meter height limit. 
+        Recent housing pressures, however, have led to selective relaxation of these restrictions, sparking debate. Critics argue 
+        high-rises could overshadow historic landmarks and disrupt the city’s traditional aesthetic. Proponents highlight the benefits 
+        of densification, including combating urban sprawl, preserving green spaces, and aligning with Germany’s sustainability goals.
+      </p>
+    `,
   },
-  {
-    src: lego,
-    title: "Lego",
-    description:
-      "Inspired by community input, the modular stacking design symbolizes unity and flexibility, aligning with collective urban aspirations.",
+  "Design Evolution": {
+    title: "Design Evolution",
+    content: `<p style="text-align: justify;">The citizens of Munich came together to collectively help build in the site of <i>Paketposthalle</i>...</p>`,
+    carousel: true, 
+    carouselItems: [
+      { src: axis, title: "Axis", description: "Strategic axes connecting the public garden and retail areas to enhance accessibility." },
+      { src: paketposthalle, title: "Paketposthalle", description: "The design preserves the unique curved roof structure, ensuring architectural coherence." },
+      { src: lego, title: "Lego", description: "The modular stacking design symbolizes unity and flexibility, aligning with urban aspirations." },
+      { src: green, title: "Green", description: "Sustainability is a core principle, incorporating green spaces and solar panels for an eco-friendly environment." },
+    ],
   },
-  {
-    src: green,
-    title: "Green",
-    description:
-      "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+  "Fusion Lab": {
+    title: "What is Fusion Lab?",
+    image: green,
+    content: `
+      <p style="text-align: justify;">
+        Fusion Lab is a practical workspace where various disciplines come together to tackle real-world problems in construction 
+        engineering. It focuses on areas like digital innovation, transformation, and utilizing information systems and databases. 
+        The lab combines different areas of expertise to develop solutions using advanced tools and methods, helping participants 
+        gain hands-on experience in solving complex challenges in the construction informatics world.
+      </p>
+    `,
   },
+};
+
+const bentoButtons = [
+  { title: "History of Paketposthalle", image: ourModel }, 
+  { title: "Munich Highrise", image: ourModel }, 
+  { title: "Design Evolution", image: ourModel }, 
+  { title: "Fusion Lab", image: ourModel }, 
 ];
 
-// cards component
+// Popup Component
+const Popup = ({ isOpen, onClose, title, content, image, carousel, carouselItems }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="popup-overlay">
+      <div className="about-popup-card">
+        {/* Gambar utama jika ada */}
+        {image && 
+        <img src={image} 
+        alt={title} 
+        style={{ width: "100%", 
+                maxHeight: "400px", 
+                objectFit: "cover" }} />}
+
+        {/* title */}
+        <h2 style={{ textAlign: "center", marginTop: "15px" }}>{title}</h2>
+
+        {/* description */}
+        <div dangerouslySetInnerHTML={{ __html: content }} />
+
+        {/* Carousel */}
+        {carousel && <PopupCarousel items={carouselItems} />}
+
+        {/* close button */}
+        <button className="close-button" onClick={onClose}>Close</button>
+      </div>
+    </div>
+  );
+};
+
+// Card Component
 const Card = ({ title, content, image }) => (
   <div className="card">
-    <img
-      src={image}
-      alt={title}
-      className="card-image"
-      style={{ width: "400px" }}
-    />
+    <img src={image} alt={title} className="card-image" style={{ width: "400px" }} />
     <h2>{title}</h2>
     <p>{content}</p>
   </div>
 );
-// Carousel component
+
+// Carousel Component
 const Carousel = ({ children }) => {
   const [active, setActive] = useState(0);
   const count = React.Children.count(children);
@@ -99,143 +160,73 @@ const scrollToSection = (index) => {
   }
 };
 
-function Home() {
+const PopupCarousel = ({ items }) => {
+  const [active, setActive] = useState(0);
+
+  if (!items || items.length === 0) return <p>No images available</p>;
+
+  return (
+    <div className="popup-carousel">
+      {active > 0 && (
+        <button className="nav left" onClick={() => setActive(active - 1)}>
+          <TiChevronLeftOutline />
+        </button>
+      )}
+      <div className="popup-carousel-content">
+        <img src={items[active].src} alt={items[active].title} className="popup-card-image" />
+        <h3 style={{ textAlign: "center", marginTop: "10px" }}>{items[active].title}</h3>
+        <p style={{ textAlign: "justify" }}>{items[active].description}</p>
+      </div>
+      {active < items.length - 1 && (
+        <button className="nav right" onClick={() => setActive(active + 1)}>
+          <TiChevronRightOutline />
+        </button>
+      )}
+    </div>
+  );
+};
+
+const About = () => {
+  const [popup, setPopup] = useState({
+    isOpen: false,
+    title: "",
+    content: "",
+    image: "",
+    carousel: false,
+    carouselItems: [], 
+  });
+
+  const openPopup = (key) => {
+    setPopup({
+      isOpen: true,
+      title: popupContent[key].title,
+      content: popupContent[key].content,
+      image: popupContent[key].image,
+      carousel: popupContent[key].carousel || false,
+      carouselItems: popupContent[key].carouselItems || [], 
+    });
+  };
+
+  const closePopup = () => {
+    setPopup({ isOpen: false, title: "", content: "", image: "", carousel: false, carouselItems: [] });
+  };
+
   return (
     <>
       <main>
+        {/* Hero Section */}
         <section className="hero-section">
-          <div className="section-content">
-            <img src={ourModel} style={{ width: "750px", height: "auto" }} />
-            <div className="content-details">
-              {/* <h1>FUSION LAB</h1> */}
-              <h2>
-                PostBloc <i>Verde</i>
-              </h2>
-              {/* <h3>Group 4</h3> */}
+          <div className="hero-content">
+            <div className="hero-text">
+              <h1>PostBloc <i>Verde</i></h1>
             </div>
-          </div>
-        </section>
-
-        <section className="paketposthalle-section">
-          <div className="section-content">
-            <div className="content-details">
-              <h1>The History of Paketposthalle</h1>
-              <p style={{ textAlign: "center", fontStyle: "italic" }}>
-                “(Paketposthalle) is maintained as a cultural and historical
-                monument. It is a significant architectural landmark in Munich.”
-              </p>
-
-              <div
-                className="content-details-image"
-                style={{ textAlign: "center" }}
-              >
-                <img src={oldPaketposthalle2} style={{ width: "620px" }} />
-                <img src={oldPaketposthalle} style={{ width: "600px" }} />
-              </div>
-
-              <p style={{ textAlign: "justify" }}>
-                <i> Paketposthalle</i> is situated within Munich’s growth
-                corridor between the major stations Hauptbahnhof and Pasing. It
-                is a significant architectural landmark, constructed between
-                1965 and 1969. Initially a logistics hub for rail-bound postal
-                operations. Its shift to trucks led to the repurposing of the
-                site. Today, the Packetposthalle is a part of the larger
-                “Central Railway Lands” project. This project is a significant
-                urban redevelopment initiative aimed at transforming former
-                railway areas between the main railway station (Hbf) and Pasing
-                into vibrant, mixed-use neighborhoods. Today, the{" "}
-                <i> Paketposthalle</i> is a part of the larger “Central Railway
-                Lands” project. This project is a significant urban
-                redevelopment initiative aimed at transforming former railway
-                areas between the main railway station (Hbf) and Pasing into
-                vibrant, mixed-use neighborhoods.
-              </p>
+            <div className="hero-image-container">
+              <img src={ourModel} alt="Hero Model" className="hero-image" />
             </div>
-          </div>
-        </section>
-
-        <section className="highrise-news-section">
-          <div className="section-content">
-            <div className="content-details">
-              <h1>Munich and Highrise</h1>
-              <p style={{ textAlign: "justify" }}>
-                Munich, known for its historic skyline and landmarks like the
-                <i> Frauenkirche</i>, has long upheld a 100-meter height limit.
-                Recent housing pressures, however, have led to selective
-                relaxation of these restrictions, sparking debate. Critics argue
-                high-rises could overshadow historic landmarks and disrupt the
-                city’s traditional aesthetic. Proponents highlight the benefits
-                of densification, including combating urban sprawl, preserving
-                green spaces, and aligning with Germany’s sustainability goals.
-                Developments in areas like the “Central Railway Lands” promise
-                optimized, mixed-use spaces that reduce commutes and promote
-                connectivity. Thoughtful high-rise designs offer a chance to
-                harmonize Munich’s heritage with sustainable urban growth.
-                <div style={{ textAlign: "center" }}>
-                  <img src={highrise} style={{ width: "1000px" }} />
-                </div>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* carrousel card concept designs */}
-        <section className="design-concept-section">
-          <div className="section-content">
-            <div className="content-details">
-              <h1>Design Evolution</h1>
-              <p style={{ textAlign: "justify" }}>
-                The citizens of Munich came together to collectively help build
-                in the site of <i> Paketposthalle</i>. This design celebrates
-                the power of collaboration and teamwork. It begins with a single
-                block, symbolizing an individual, and evolves into a small group
-                of interconnected blocks, representing people uniting and
-                pooling their strengths. Ultimately, the intricate and expansive
-                structure showcases what can be accomplished when individuals
-                and groups work together toward a common goal. This design
-                beautifully emphasizes the spirit of unity, cooperation, and the
-                creation of something remarkable through collective effort.
-              </p>
-
-              {/* carrousel */}
-              <Carousel>
-                {images.map((image, index) => (
-                  <Card
-                    key={index}
-                    title={image.title}
-                    content={image.description}
-                    image={image.src}
-                  />
-                ))}
-              </Carousel>
-            </div>
-          </div>
-        </section>
-
-        <section className="fusionlab-ourmission-combined">
-          <div className="fusion-lab-section">
-            <div className="section-content">
-              <div className="content-details">
-                <h1>What is Fusion Lab?</h1>
-                <p style={{ textAlign: "justify" }}>
-                  Fusion Lab is a practical workspace where various disciplines
-                  come together to tackle real-world problems in construction
-                  engineering. It focuses on areas like digital innovation,
-                  transformation, and utilising information systems and
-                  databases. The lab combines different areas of expertise to
-                  develop solutions using advanced tools and methods, helping
-                  participants gain hands-on experience in solving complex
-                  challenges in the construction informatics world.
-                </p>
-              </div>
-            </div>
-
-            <div className="our-mission-section">
-              <div className="section-content">
-                <div className="content-details">
+            <div className="hero-mission">
                   <h1>Our mission</h1>
                   <p style={{ textAlign: "justify" }}>
-                    Our mission is to transform <i> Paketposthalle</i> into a
+                    To transform <i> Paketposthalle</i> into a
                     sustainable, community-driven, and innovative mixed-use
                     space. By integrating cutting-edge technology and urban
                     design principles, the project prioritizes ecological
@@ -246,16 +237,46 @@ function Home() {
                     setting a benchmark for sustainable urban planning in
                     Munich.
                   </p>
-                </div>
-              </div>
-            </div>
+          </div>
           </div>
         </section>
+
+        {/* Hero Bento Section */}
+        <section className="hero-bento">
+          <div className="bento-grid">
+            {bentoButtons.map((button, index) => (
+              <button
+                key={index}
+                className="bento-box"
+                style={{
+                  backgroundImage: `url(${button.image})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+                onClick={() => openPopup(button.title)} // Pastikan sesuai dengan popupContent key
+              >
+                <span>{button.title}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+        
+
+        {/* Pop-up Component */}
+        <Popup 
+          isOpen={popup.isOpen} 
+          onClose={closePopup} 
+          title={popup.title} 
+          content={popup.content} 
+          image={popup.image} 
+          carousel={popup.carousel} 
+          carouselItems={popup.carouselItems} 
+        />
 
         <Footer />
       </main>
     </>
   );
-}
+};
 
-export default Home;
+export default About;
