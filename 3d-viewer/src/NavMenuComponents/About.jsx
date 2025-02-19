@@ -9,6 +9,9 @@ import highrise from "../assets/images/high_rise_in_munich.png";
 import oldPaketposthalle from "../assets/images/old_paketposthalle.png";
 import oldPaketposthalle2 from "../assets/images/old_paketposthalle_2.png";
 import itbepicture from "../assets/images/itbe.png";
+import history from "../assets/images/history.jpg";
+import high_rise from  "../assets/images/high_rise.jpg";
+
 // image carousel
 import React, { useState } from "react";
 import {
@@ -47,7 +50,14 @@ const popupContent = {
   },
   "Design Evolution": {
     title: "Design Evolution",
-    content: `<p style="text-align: justify;">The citizens of Munich came together to collectively help build in the site of <i>Paketposthalle</i>...</p>`,
+    content: `
+    <p style="text-align: justify;">
+    The citizens of Munich came together to collectively help build in the site of <i> Paketposthalle</i>. This design celebrates the power of collaboration and teamwork. 
+    It begins with a single block, symbolizing an individual, and evolves into a small group of interconnected blocks, representing people uniting and pooling their strengths. 
+    Ultimately, the intricate and expansive structure showcases what can be accomplished when individuals
+    and groups work together toward a common goal. This design beautifully emphasizes the spirit of unity, cooperation, and the
+    creation of something remarkable through collective effort.
+    </p>`,
     carousel: true, 
     carouselItems: [
       { src: axis, title: "Axis", description: "Strategic axes connecting the public garden and retail areas to enhance accessibility." },
@@ -71,10 +81,10 @@ const popupContent = {
 };
 
 const bentoButtons = [
-  { title: "History of Paketposthalle", image: ourModel }, 
-  { title: "Munich Highrise", image: ourModel }, 
+  { title: "History of Paketposthalle", image: history }, 
+  { title: "Munich Highrise", image: high_rise }, 
   { title: "Design Evolution", image: ourModel }, 
-  { title: "Fusion Lab", image: ourModel }, 
+  { title: "Fusion Lab", image: itbepicture }, 
 ];
 
 // Popup Component
