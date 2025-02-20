@@ -30,7 +30,7 @@ const IfcViewer = () => {
     );
     world.camera = new OBC.SimpleCamera(components);
 
-    world.camera.controls.setLookAt(200, 100, 200, 130, 10, -10);
+    world.camera.controls.setLookAt(200, 100, 200, 100, 10, -10);
     world.scene.setup();
 
     const grids = components.get(OBC.Grids);
@@ -81,7 +81,7 @@ const IfcViewer = () => {
 
     // Load IFC file
     const loadIfc = async () => {
-      const file = await fetch("/ifc/models/ourModel.ifc");
+      const file = await fetch("/ifc/models/PostBlocVerde.ifc");
       const data = await file.arrayBuffer();
       const buffer = new Uint8Array(data);
       const model = await fragmentIfcLoader.load(buffer);
@@ -121,10 +121,41 @@ const IfcViewer = () => {
         updatePropertiesTable({ fragmentIdMap });
       });
 
+      // postproduction
+
       const postproduction = world.renderer.postproduction;
       postproduction.enabled = true;
       postproduction.customEffects.excludedMeshes.push(grid.three);
       const ao = postproduction.n8ao.configuration;
+
+      // minimap
+
+      const maps = new OBC.MiniMaps(components);
+      const map = maps.create(world);
+
+      // Create the minimap container if it doesn't exist
+      let mapContainer = document.getElementById("minimap");
+      if (!mapContainer) {
+        mapContainer = document.createElement("div");
+        mapContainer.id = "minimap";
+        document.body.appendChild(mapContainer); // Append to the body or another parent container
+      }
+
+      // Ensure the map and renderer exist before applying styles
+      if (map && map.renderer) {
+        const canvas = map.renderer.domElement;
+        canvas.style.borderRadius = "12px";
+        mapContainer.appendChild(canvas);
+        map.resize();
+        map.zoom = 0.01;
+        map.frontOffset = 50;
+      } else {
+        console.error("Map or renderer is not initialized.");
+      }
+
+      const mapSize = map.getSize();
+
+      // properties panel
 
       const propertiesPanel = BUI.Component.create(() => {
         const onTextInput = (e) => {
@@ -161,7 +192,61 @@ const IfcViewer = () => {
                     @click="${() => {
                       world.camera.controls.fitToSphere(bbox, true);
                     }}">  
-                  </bim-button>  
+                  </bim-button>
+                  <bim-checkbox checked="true" label="Enabled" 
+                    @change="${function (event) {
+                      map.enabled = event.target.value;
+                    }}">
+                  </bim-checkbox>
+
+                  <bim-checkbox checked="true" label="Visible" 
+                    @change="${function (event) {
+                      map.config.visible = event.target.value;
+                    }}">
+                  </bim-checkbox>
+
+                  <bim-checkbox checked label="Lock rotation" 
+                    @change="${function (event) {
+                      map.config.lockRotation = event.target.value;
+                    }}">
+                  </bim-checkbox>
+
+                  <bim-number-input 
+                    slider label="Zoom" value="${
+                      map.zoom
+                    }" min="0.01" max="0.5" step="0.01" 
+                    @change="${function (event) {
+                      map.config.zoom = event.target.value;
+                    }}">
+                  </bim-number-input>
+
+                  <bim-number-input 
+                    slider label="Front offset" value="${
+                      map.frontOffset
+                    }" min="0" max="50" step="1" 
+                    @change="${function (event) {
+                      map.config.frontOffset = event.target.value;
+                    }}">
+                  </bim-number-input>
+
+                  <div style="display: flex; gap: 12px">
+
+                    <bim-number-input slider value="${
+                      mapSize.x
+                    }" pref="Size X" min="100" max="500" step="10"              
+                      @change="${function (event) {
+                        map.config.sizeX = event.target.value;
+                      }}">
+                    </bim-number-input>        
+
+                    <bim-number-input slider value="${
+                      mapSize.y
+                    }" pref="Size Y" min="100" max="500" step="10"            
+                      @change="${function (event) {
+                        map.config.sizeY = event.target.value;
+                      }}">
+                    </bim-number-input>
+                  </div>
                 </bim-panel-section>
                 <bim-panel-section collapsed label="Custom effects" >
         <bim-checkbox checked label="Custom effects"

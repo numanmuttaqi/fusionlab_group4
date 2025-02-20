@@ -759,13 +759,13 @@ main h1 {
 .hero-carousel {
   position: relative;
   width: 100%;
-  max-width: 1400px; 
+  max-width: 1400px;
   margin: 0 auto;
 }
 .hero-carousel-content {
   position: relative;
   width: 100%;
-  height: 880px; 
+  height: 880px;
   overflow: hidden;
   border-radius: 15px;
 }
@@ -775,7 +775,6 @@ main h1 {
   object-fit: cover;
   border-radius: 15px;
 }
-
 
 /* buttons below */
 .bento-grid {
@@ -816,20 +815,19 @@ main h1 {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.60); 
-  z-index: 1; 
-  transition: background-color 0.3s ease-in-out; 
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+  transition: background-color 0.3s ease-in-out;
 }
 
 .bento-box:hover::before {
-  background-color: rgba(255, 255, 255, 0.081); 
+  background-color: rgba(255, 255, 255, 0.081);
 }
-
 
 .bento-box span {
   position: absolute;
   bottom: 10px;
-  z-index: 2; 
+  z-index: 2;
 }
 
 .about-popup-card h2 {
@@ -1149,8 +1147,7 @@ main h1 {
 /* Analysis Result */
 .main .analysis-result {
   color: var(--text-color);
-  overflow-y: hidden;
-  overflow-x: hidden;
+  overflow-y: scroll;
   scroll-snap-type: y mandatory;
   height: 100vh;
   width: 100vw;
@@ -1158,12 +1155,12 @@ main h1 {
 }
 
 .map-section {
+  margin-top: -80px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  height: 100vh;
   text-align: center;
 }
 
@@ -1171,13 +1168,15 @@ main h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80vw;
-  max-width: 1200px;
-  height: 80vh;
-  max-height: 550px;
+  width: 100%;
+  max-width: 800px;
+  height: 100%;
+  max-height: 400px;
   border-radius: 10px;
   border: 3px solid white;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0px;
+  margin-top: 50px;
 }
 
 .photo-section {
@@ -1210,47 +1209,6 @@ p {
   margin-bottom: 5px;
 }
 
-/* toggle mapbox */
-.toggle-container {
-  top: 20px;
-  z-index: 10;
-  padding: 12px;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  justify-content: center;
-}
-.toggle-button {
-  display: block;
-  width: 150px;
-  font-size: 14px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border-radius: 5px;
-  background-color: rgb(133, 226, 255);
-  border: none;
-}
-.toggle-button:hover {
-  background-color: #b0b0b0;
-}
-.toggle-button.inactive {
-  background-color: #b0b0b0;
-}
-@media (max-width: 768px) {
-  .toggle-container {
-    top: 10px;
-    left: 10px;
-    padding: 8px;
-  }
-
-  .toggle-button {
-    width: 120px;
-    padding: 8px;
-    font-size: 12px;
-  }
-}
-
 /* Style for button */
 .analysis-buttons {
   font-family: "playfair display", serif;
@@ -1258,8 +1216,7 @@ p {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  position: relative;
-  transform: translateY(-160px);
+  margin-top: -80px; /* Adjust button position */
 }
 
 .menu-option {
@@ -1392,4 +1349,10 @@ p {
 bim-view-cube {
   position: absolute;
   right: 100px;
+}
+
+#minimap {
+  position: absolute;
+  bottom: 10px;
+  right: 15%;
 }
