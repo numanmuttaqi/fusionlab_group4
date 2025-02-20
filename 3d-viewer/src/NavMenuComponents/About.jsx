@@ -10,6 +10,7 @@ import oldPaketposthalle2 from "../assets/images/old_paketposthalle_2.png";
 import itbepicture from "../assets/images/itbe.png";
 import history from "../assets/images/history.jpg";
 import high_rise from "../assets/images/high_rise.jpg";
+import section from "../assets/images/Sectionwh.png";
 
 // image carousel
 import React, { useState } from "react";
@@ -17,6 +18,13 @@ import {
   TiChevronLeftOutline,
   TiChevronRightOutline,
 } from "https://cdn.skypack.dev/react-icons@4.12.0/ti";
+
+const heroImages = [
+  {src: ourModel, alt: "Our Model"},
+  {src: section, alt: "Section"},
+  {src: ourModel, alt: "Our Model"},
+  {src: section, alt: "Section"},
+]
 
 const popupContent = {
   "History of Paketposthalle": {
@@ -105,6 +113,33 @@ const bentoButtons = [
   { title: "Design Evolution", image: ourModel },
   { title: "Fusion Lab", image: itbepicture },
 ];
+
+// Hero images carousel
+const HeroCarousel = ({ images }) => {
+  const [active, setActive] = useState(0);
+
+  return (
+    <div className="hero-carousel">
+      {active > 0 && (
+        <button className="nav left" onClick={() => setActive((i) => i - 1)}>
+          <TiChevronLeftOutline />
+        </button>
+      )}
+      <div className="hero-carousel-content">
+        <img
+          src={images[active].src}
+          alt={images[active].alt}
+          className="hero-carousel-image"
+        />
+      </div>
+      {active < images.length - 1 && (
+        <button className="nav right" onClick={() => setActive((i) => i + 1)}>
+          <TiChevronRightOutline />
+        </button>
+      )}
+    </div>
+  );
+};
 
 // Popup Component
 const Popup = ({
@@ -282,7 +317,7 @@ const About = () => {
               </h1>
             </div>
             <div className="hero-image-container">
-              <img src={ourModel} alt="Hero Model" className="hero-image" />
+              <HeroCarousel images={heroImages} />
             </div>
             <div className="hero-mission">
               <h1>Our mission</h1>
