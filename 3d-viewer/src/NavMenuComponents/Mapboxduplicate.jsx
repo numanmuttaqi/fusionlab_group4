@@ -91,7 +91,7 @@ const MapboxComponent = () => {
             onClick={() => toggleCategory(category)}
             className={`toggle-button ${visibleCategories[category] ? '' : 'inactive'}`}
           >
-            {visibleCategories[category] ? `Hide ${category}` : `Show ${category}`}
+            {visibleCategories[category] ? ` ${category}` : ` ${category}`}
           </button>
         ))}
       </div>
