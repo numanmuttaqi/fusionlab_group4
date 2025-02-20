@@ -5,7 +5,7 @@ import {TiChevronLeftOutline, TiChevronRightOutline} from 'https://cdn.skypack.d
 import '../App.css'; 
 
 import path from "../assets/images/AA_Path.jpeg";
-import traffic from "../assets/images/AA_Traffic.jpeg";
+import traffic from "../assets/images/AA_traffic.jpeg";
 
 import s1 from "../assets/images/AA_s1.jpeg";
 import s2 from "../assets/images/AA_s2.jpeg";
@@ -26,7 +26,7 @@ import dd1 from "../assets/images/DesignDec1.png";
 import dd2 from "../assets/images/DesignDec2.png";
 import dd3 from "../assets/images/DesignDec3.png";
 
-// IMAGES
+// IMAGES 
 const analysisSiteImage = [
   {
     title: "Path Analysis",

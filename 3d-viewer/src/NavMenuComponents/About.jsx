@@ -12,6 +12,15 @@ import history from "../assets/images/history.jpg";
 import high_rise from "../assets/images/high_rise.jpg";
 import section from "../assets/images/Sectionwh.png";
 
+import render1 from "../assets/images/render1.jpg";
+import render2 from "../assets/images/render2.jpg";
+import render3 from "../assets/images/render3.jpg";
+import render4 from "../assets/images/render4.jpg";
+import render5 from "../assets/images/render5.jpg";
+import render6 from "../assets/images/render6.jpg";
+import render7 from "../assets/images/render7.jpg";
+import render8 from "../assets/images/render8.jpg";
+
 // image carousel
 import React, { useState } from "react";
 import {
@@ -20,8 +29,14 @@ import {
 } from "https://cdn.skypack.dev/react-icons@4.12.0/ti";
 
 const heroImages = [
-  {src: ourModel, alt: "Our Model"},
-  {src: section, alt: "Section"},
+  {src: render4, alt: "render4"},
+  {src: render6, alt: "render6"},
+  {src: render7, alt: "render7"},
+  {src: render8, alt: "render8"},
+  {src: render1, alt: "render1"},
+  {src: render2, alt: "render2"},
+  {src: render3, alt: "render3"},
+  {src: render5, alt: "render5"},
   {src: ourModel, alt: "Our Model"},
   {src: section, alt: "Section"},
 ]
