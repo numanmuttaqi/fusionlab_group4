@@ -5,7 +5,7 @@ import { useState } from "react";
 import InfoPoint from "./InfoPoints";
 import Footer from "../NavMenuComponents/Footer";
 import LLM from "./LLM";
-import ourModel from "../assets/images/static-model.png";
+import ourModel from "../assets/images/Isometric.png";
 
 function ModelViewer() {
   const [menuOpen, setMenuOpen] = useState(false); // State for toggling the menu
