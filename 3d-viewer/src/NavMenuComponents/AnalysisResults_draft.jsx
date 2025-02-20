@@ -1,6 +1,6 @@
 import Footer from "./Footer";
 import React, {useState} from 'react';
-import Mapbox from "./Mapbox"; 
+import Mapbox from "./Mapboxduplicate"; //draft
 import {TiChevronLeftOutline, TiChevronRightOutline} from 'https://cdn.skypack.dev/react-icons@4.12.0/ti';
 import '../App.css'; 
 
