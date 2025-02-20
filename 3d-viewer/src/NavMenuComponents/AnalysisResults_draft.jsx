@@ -12,22 +12,32 @@ import noise from "../assets/images/4_Green.png";
 // IMAGES
 const analysisSiteImage = [
   {
-    title: "Shadow Analysis",
+    title: "Path Analysis",
     images: [shadow, sunPath, visibility, noise], // Ensure this is an array
     description: "Paketposthalle is highlighted as the main attraction through strategic axes, connecting the public garden and retail areas to enhance accessibility.",
   },
   {
-    title: "Sunpath Analysis",
+    title: "Shadow Analysis",
     images: [shadow, sunPath, visibility, noise], // Ensure this is an array
     description: "The design preserves the unique curved roof structure of the Paketposthalle, reflected in the tower's double-skin façade and building shape to ensure architectural coherence.",
   },
   {
-    title: "Visibility Analysis",
+    title: "Wind Analysis",
     images: [shadow, sunPath, visibility, noise], // Ensure this is an array
     description: "Inspired by community input, the modular stacking design symbolizes unity and flexibility, aligning with collective urban aspirations.",
   },
   {
+    title: "Visibility Analysis",
+    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+  },
+  {
     title: "Noise Analysis",
+    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+  },
+  {
+    title: "Design Decision",
     images: [shadow, sunPath, visibility, noise], // Ensure this is an array
     description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
   },
