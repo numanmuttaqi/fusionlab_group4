@@ -4,10 +4,23 @@ import Mapbox from "./Mapboxduplicate"; //draft
 import {TiChevronLeftOutline, TiChevronRightOutline} from 'https://cdn.skypack.dev/react-icons@4.12.0/ti';
 import '../App.css'; 
 
-import shadow from "../assets/images/1_Axis.png";
-import sunPath from "../assets/images/2_Paketposthalle.png";
-import visibility from "../assets/images/3_Lego.png";
-import noise from "../assets/images/4_Green.png";
+import path from "../assets/images/AA_Path.jpeg";
+import traffic from "../assets/images/AA_Traffic.jpeg";
+
+import s1 from "../assets/images/AA_s1.jpeg";
+import s2 from "../assets/images/AA_s2.jpeg";
+import s3 from "../assets/images/AA_s3.jpeg";
+import s4 from "../assets/images/AA_s4.jpeg"; 
+import s5 from "../assets/images/AA_s5.jpeg";
+
+import w1 from "../assets/images/AA_w1.jpeg";
+import w2 from "../assets/images/AA_w2.jpeg";
+
+import v1 from "../assets/images/AA_v1.jpeg";
+import v2 from "../assets/images/AA_v2.jpeg";
+import v3 from "../assets/images/AA_v3.jpeg";
+
+import n1 from "../assets/images/AA_n1.jpeg";
 
 import dd1 from "../assets/images/DesignDec1.png";
 import dd2 from "../assets/images/DesignDec2.png";
@@ -17,27 +30,27 @@ import dd3 from "../assets/images/DesignDec3.png";
 const analysisSiteImage = [
   {
     title: "Path Analysis",
-    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    images: [path, traffic], // Ensure this is an array
     description: "Paketposthalle is highlighted as the main attraction through strategic axes, connecting the public garden and retail areas to enhance accessibility.",
   },
   {
     title: "Shadow Analysis",
-    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    images: [s1, s2, s3, s4, s5], // Ensure this is an array
     description: "The design preserves the unique curved roof structure of the Paketposthalle, reflected in the tower's double-skin façade and building shape to ensure architectural coherence.",
   },
   {
     title: "Wind Analysis",
-    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    images: [w1, w2], // Ensure this is an array
     description: "Inspired by community input, the modular stacking design symbolizes unity and flexibility, aligning with collective urban aspirations.",
   },
   {
     title: "Visibility Analysis",
-    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    images: [v1,v2,v3], // Ensure this is an array
     description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
   },
   {
     title: "Noise Analysis",
-    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
+    images: [n1], // Ensure this is an array
     description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
   },
   {
