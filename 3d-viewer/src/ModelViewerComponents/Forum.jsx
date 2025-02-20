@@ -1,8 +1,5 @@
 import axios from "axios";
-import { useState, useEffect } from "react";
-
-const URL_API =
-  "https://fusionlab-backend-hjcxbvakcrcwdsej.germanywestcentral-01.azurewebsites.net";
+import React, { useState, useEffect } from "react";
 
 function Forum() {
   const [open, setOpen] = useState(false);
@@ -15,7 +12,7 @@ function Forum() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await axios.get(`${URL_API}/posts`);
+        const response = await axios.get("http://localhost:5001/posts");
         setPosts(response.data);
       } catch (error) {
         console.error("Error fetching posts:", error);
@@ -29,7 +26,7 @@ function Forum() {
   useEffect(() => {
     const fetchGlobalLikes = async () => {
       try {
-        const response = await axios.get(`${URL_API}/global-likes`);
+        const response = await axios.get("http://localhost:5001/global-likes");
         setGlobalLikes(response.data.likes);
       } catch (error) {
         console.error("Error fetching global likes:", error);
@@ -43,7 +40,7 @@ function Forum() {
   const handlePost = async () => {
     if (newPost.trim() !== "") {
       try {
-        const response = await axios.post(`${URL_API}/posts`, {
+        const response = await axios.post("http://localhost:5001/posts", {
           text: newPost,
         });
         setPosts([...posts, response.data]);
@@ -58,7 +55,9 @@ function Forum() {
   const handleLike = async (index) => {
     const postId = posts[index]._id;
     try {
-      const response = await axios.post(`${URL_API}/posts/${postId}/like`);
+      const response = await axios.post(
+        `http://localhost:5001/posts/${postId}/like`
+      );
       const updatedPosts = [...posts];
       updatedPosts[index] = response.data;
       setPosts(updatedPosts);
@@ -73,7 +72,7 @@ function Forum() {
       const postId = posts[index]._id;
       try {
         const response = await axios.post(
-          `${URL_API}/posts/${postId}/comments`,
+          `http://localhost:5001/posts/${postId}/comments`,
           { comment: newComments[index] }
         );
         const updatedPosts = [...posts];
@@ -89,7 +88,7 @@ function Forum() {
   // ✅ Handle global like (stored in MongoDB)
   const handleGlobalLike = async () => {
     try {
-      const response = await axios.post(`${URL_API}/global-likes`);
+      const response = await axios.post("http://localhost:5001/global-likes");
       setGlobalLikes(response.data.likes); // Update state with new count from backend
     } catch (error) {
       console.error("Error updating global likes:", error);
