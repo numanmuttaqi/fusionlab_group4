@@ -60,9 +60,7 @@ const popupContent = {
     content: `
     <p style="text-align: justify;">
     The citizens of Munich came together to collectively help build in the site of <i> Paketposthalle</i>. This design celebrates the power of collaboration and teamwork. 
-    It begins with a single block, symbolizing an individual, and evolves into a small group of interconnected blocks, representing people uniting and pooling their strengths. 
-    Ultimately, the intricate and expansive structure showcases what can be accomplished when individuals
-    and groups work together toward a common goal. This design beautifully emphasizes the spirit of unity, cooperation, and the
+    This design beautifully emphasizes the spirit of unity, cooperation, and the
     creation of something remarkable through collective effort.
     </p>`,
     carousel: true,
@@ -156,12 +154,11 @@ const Popup = ({
   return (
     <div className="popup-overlay">
       <div className="about-popup-card">
-        {/* Gambar utama jika ada */}
         {image && (
           <img
             src={image}
             alt={title}
-            style={{ width: "100%", maxHeight: "400px", objectFit: "cover" }}
+            style={{ width: "100%", maxHeight: "300px", objectFit: "cover" }}
           />
         )}
 

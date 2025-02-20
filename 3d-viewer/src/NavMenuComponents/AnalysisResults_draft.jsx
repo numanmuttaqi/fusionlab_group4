@@ -9,6 +9,10 @@ import sunPath from "../assets/images/2_Paketposthalle.png";
 import visibility from "../assets/images/3_Lego.png";
 import noise from "../assets/images/4_Green.png";
 
+import dd1 from "../assets/images/DesignDec1.png";
+import dd2 from "../assets/images/DesignDec2.png";
+import dd3 from "../assets/images/DesignDec3.png";
+
 // IMAGES
 const analysisSiteImage = [
   {
@@ -38,8 +42,8 @@ const analysisSiteImage = [
   },
   {
     title: "Design Decision",
-    images: [shadow, sunPath, visibility, noise], // Ensure this is an array
-    description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+    images: [dd1, dd2, dd3], // Ensure this is an array
+    description: "We initiated the design process by making informed decisions derived from our findings. This approach aims to create a design that is both culturally and environmentally responsive to the neighborhood.",
   },
 ];
 
