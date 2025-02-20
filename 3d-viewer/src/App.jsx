@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Joyride from "react-joyride";
 import NavItem from "./NavBarComponents/NavItem";
 import About from "./NavMenuComponents/About";
-import AnalysisResults from "./NavMenuComponents/AnalysisResults_draft"; //workingonthisnow
+import AnalysisResults from "./NavMenuComponents/AnalysisResults_draft"; //wo
 import Contact from "./NavMenuComponents/Contact";
 import ModelViewer from "./ModelViewerComponents/ModelViewer";
 import IfcViewer from "./ModelViewerComponents/IfcViewer";
@@ -89,13 +89,13 @@ function App() {
           run={runTour} // Ensure the tour runs only once
           styles={{
             options: {
-              arrowColor: "#629b87",
+              arrowColor: "rgb(133, 226, 255)",
               backgroundColor: "#dadce1",
               textColor: "black",
               zIndex: 1000,
             },
             tooltip: {
-              border: "4px solid #629b87",
+              border: "4px solid rgb(133, 226, 255)",
               borderRadius: "8px",
             },
             tooltipContent: {
@@ -103,20 +103,20 @@ function App() {
               fontWeight: "500",
             },
             buttonSkip: {
-              color: "#629b87",
+              color: "rgb(17, 113, 142)",
               backgroundColor: "#dadce1",
               border: "none",
               fontSize: "16px",
             },
             buttonBack: {
-              color: "#629b87",
+              color: "rgb(17, 113, 142)",
               backgroundColor: "#dadce1",
               border: "none",
               marginRight: "10px",
             },
             buttonNext: {
               color: "#fff",
-              backgroundColor: "#629b87",
+              backgroundColor: "rgba(114, 191, 215, 0.8)",
               border: "none",
               padding: "8px 16px",
               borderRadius: "4px",
