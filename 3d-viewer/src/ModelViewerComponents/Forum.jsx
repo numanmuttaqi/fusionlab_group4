@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const URL_API =
   "https://fusionlab-backend-hjcxbvakcrcwdsej.germanywestcentral-01.azurewebsites.net";
