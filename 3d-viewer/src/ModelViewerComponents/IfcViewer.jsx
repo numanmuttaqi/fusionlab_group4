@@ -174,8 +174,8 @@ const IfcViewer = () => {
         };
 
         return BUI.html`
-          <bim-panel active label="Properties">
-            <bim-panel-section label="Element Data">
+          <bim-panel active label="User control panel">
+            <bim-panel-section label="Element Properties">
               <div style="display: flex; gap: 0.5rem;">
                 <bim-button @click=${expandTable} label=${
           propertiesTable.expanded ? "Collapse" : "Expand"
@@ -188,18 +188,18 @@ const IfcViewer = () => {
           </bim-panel-section>
                   <bim-panel-section collapsed label="Controls">
                   <bim-button 
-                    label="Fit BIM model" 
+                    label="Fit IFC model" 
                     @click="${() => {
                       world.camera.controls.fitToSphere(bbox, true);
                     }}">  
                   </bim-button>
-                  <bim-checkbox checked="true" label="Enabled" 
+                  <bim-checkbox checked="true" label="Minimap Enabled" 
                     @change="${function (event) {
                       map.enabled = event.target.value;
                     }}">
                   </bim-checkbox>
 
-                  <bim-checkbox checked="true" label="Visible" 
+                  <bim-checkbox checked="true" label="Minimap Visible" 
                     @change="${function (event) {
                       map.config.visible = event.target.value;
                     }}">
