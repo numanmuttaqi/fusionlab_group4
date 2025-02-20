@@ -843,7 +843,7 @@ main h1 {
   margin-left: 60px;
   margin-right: 60px;
   margin-bottom: 20px;
-  margin-top: 10px;
+  margin-top: px;
 }
 
 /* Pop-up Card */
@@ -938,10 +938,10 @@ main h1 {
 }
 
 .nav {
-  color: rgb(43, 145, 255);
-  font-size: 3rem;
+  color: rgb(255, 255, 255, 0.1);
+  font-size: 4rem;
   position: absolute;
-  top: 50%;
+  top: 80%;
   z-index: 2;
   cursor: pointer;
   background: unset;
@@ -952,10 +952,12 @@ main h1 {
   left: 0;
   transform: translateX(-100%) translateY(-50%);
 }
-
 .nav.right {
   right: 0;
   transform: translateX(100%) translateY(-50%);
+}
+.nav:hover {
+  color: rgb(255, 255, 255, 0.8);
 }
 
 .footer {
