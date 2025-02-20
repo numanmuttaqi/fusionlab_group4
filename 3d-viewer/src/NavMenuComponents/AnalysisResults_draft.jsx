@@ -31,27 +31,27 @@ const analysisSiteImage = [
   {
     title: "Path Analysis",
     images: [path, traffic], // Ensure this is an array
-    description: "Paketposthalle is highlighted as the main attraction through strategic axes, connecting the public garden and retail areas to enhance accessibility.",
-  },
-  {
-    title: "Shadow Analysis",
-    images: [s1, s2, s3, s4, s5], // Ensure this is an array
-    description: "The design preserves the unique curved roof structure of the Paketposthalle, reflected in the tower's double-skin façade and building shape to ensure architectural coherence.",
-  },
-  {
-    title: "Wind Analysis",
-    images: [w1, w2], // Ensure this is an array
-    description: "Inspired by community input, the modular stacking design symbolizes unity and flexibility, aligning with collective urban aspirations.",
-  },
-  {
-    title: "Visibility Analysis",
-    images: [v1,v2,v3], // Ensure this is an array
-    description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+    description: "Path analysis helps to understand movement patterns, identifying key circulation routes, entry points, and areas of high pedestrian or vehicular flow. By analyzing these paths, we can optimize connectivity, enhance accessibility, and ensure a logical spatial arrangement within the design.",
   },
   {
     title: "Noise Analysis",
     images: [n1], // Ensure this is an array
-    description: "Sustainability is a core principle of the design, incorporating green spaces, solar panels, etc. These elements aim to create an eco-friendly environment.",
+    description: "Noise analysis helps identify sources of sound pollution and their impact on the site, guiding design strategies for noise mitigation. This ensures a comfortable environment by optimizing building placement, landscape buffers, and zoning strategies.",
+  },
+  {
+    title: "Shadow Analysis",
+    images: [s1, s2, s3, s4, s5], // Ensure this is an array
+    description: "Shadow analysis and sunpath analysis help to understand how sunlight interacts with the site throughout the day and across seasons. This informs key design decisions, such as optimizing building orientation, placement of open spaces, and integrating shading strategies to enhance comfort and energy efficiency. From this analysis, we can maximize natural light while minimizing overheating and shadowing impacts on surrounding within our design.",
+  },
+  {
+    title: "Wind Analysis",
+    images: [w1, w2], // Ensure this is an array
+    description: "Wind analysis helps us assess airflow patterns to reduce heat buildup and enhance outdoor comfort. This insight guides the placement of buildings, open spaces, and windbreaks to create a balanced microclimate within the master plan.",
+  },
+  {
+    title: "Visibility Analysis",
+    images: [v1,v2,v3], // Ensure this is an array
+    description: "Visibility analysis helps determine key sightlines, ensuring important landmarks, public spaces, and focal points are strategically positioned. This enhances wayfinding, spatial hierarchy, and overall user experience while designing the masterplan and the towers.",
   },
   {
     title: "Design Decision",
