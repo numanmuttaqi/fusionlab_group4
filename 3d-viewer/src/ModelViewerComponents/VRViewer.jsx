@@ -85,7 +85,7 @@ const VRViewer = () => {
 
           {/* Render the OBJ model and make it movable */}
           {model && (
-            <group position={[0, -1, -35]}>
+            <group position={[0, -1, -50]}>
               {" "}
               {/* Offset to match XrCubeContainer's positioning */}
               <MovableModel model={model} />
