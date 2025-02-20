@@ -94,11 +94,7 @@ const PORT = 5001;
 
 // Middleware
 app.use(express.json());
-app.use(
-  cors({
-    origin: "https://wonderful-beach-0e5772e10.4.azurestaticapps.net/",
-  })
-);
+app.use(cors());
 
 // MongoDB Connection
 const mongoURI =
