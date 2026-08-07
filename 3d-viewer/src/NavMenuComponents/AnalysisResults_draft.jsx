@@ -4,7 +4,7 @@ import Mapbox from "./Mapboxduplicate"; //draft
 import {
   TiChevronLeftOutline,
   TiChevronRightOutline,
-} from "https://cdn.skypack.dev/react-icons@4.12.0/ti";
+} from "react-icons/ti";
 import "../App.css";
 
 import path from "../assets/images/AA_Path.jpeg";

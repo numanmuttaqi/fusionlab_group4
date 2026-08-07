@@ -26,7 +26,7 @@ import React, { useState } from "react";
 import {
   TiChevronLeftOutline,
   TiChevronRightOutline,
-} from "https://cdn.skypack.dev/react-icons@4.12.0/ti";
+} from "react-icons/ti";
 
 const heroImages = [
   {src: render4, alt: "render4"},
